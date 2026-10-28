@@ -2,6 +2,7 @@ import cv2
 from enum import Enum
 from Find_Colours import find_all_body_parts
 from Find_Angles import find_angles
+import Client
 
 class BodyPart(Enum):
     Ankle = 0
@@ -11,6 +12,7 @@ class BodyPart(Enum):
 
 def start():
     vid = cv2.VideoCapture(0)
+    client = Client.start_client()
     while True:
         ret, frame = vid.read()
         if not ret:
@@ -28,8 +30,11 @@ def start():
         print("Knee Angle: ", knee_angle)
         print("Hip Angle: ", hip_angle)
 
+        Client.send_data(client, points[BodyPart.Knee.value])
+
         cv2.imshow("Frame", frame)
         if cv2.waitKey(1) & 0xFF == ord('q'):
+            Client.stop_client(client)
             break
 
     vid.release()

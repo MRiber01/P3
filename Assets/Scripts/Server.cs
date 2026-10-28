@@ -10,6 +10,7 @@ public class Server
 {
     private TcpListener listener; 
     private List<TcpClient> clients = new List<TcpClient>();
+    private bool isStopping = false;
         
     public void Start(int port)
     { 
@@ -20,6 +21,14 @@ public class Server
         Thread acceptThread = new Thread(AcceptClients); 
         acceptThread.Start();
     }
+
+    public void Stop()
+    {
+        isStopping = true;
+        listener.Stop();
+        Debug.Log("Server Stopped");
+    }
+    
     private void AcceptClients() 
     { 
         while(true) 
@@ -32,8 +41,11 @@ public class Server
                 clientThread.Start();
             }
             catch (Exception e) 
-            { 
-                Debug.Log("ERROR: " + e.Message);
+            {
+                if (!isStopping)
+                {
+                    Debug.Log("ERROR: " + e.Message);   
+                }
             }
         }
     } 
@@ -48,6 +60,12 @@ public class Server
             { 
                 string message = Encoding.UTF8.GetString(buffer, 0, bytesRead); 
                 Debug.Log("Message Received " + message);
+                if (message == "whisper: Go To Sleep")
+                {
+                    DisconnectClient(stream, client);
+                    break;
+                }
+                
                 byte[] response = Encoding.UTF8.GetBytes("Echo: " + message); 
                 stream.Write(response, 0, response.Length);
             }
@@ -56,13 +74,14 @@ public class Server
         { 
             Debug.Log("Error communication with client: " + e.Message);
         }
-        finally 
-        { 
-            stream.Close(); 
-            client.Close(); 
-            clients.Remove(client); 
-            Debug.Log("Client Disconnected");
-        } 
+    }
+
+    private void DisconnectClient(NetworkStream stream, TcpClient client)
+    {
+        stream.Close(); 
+        client.Close(); 
+        clients.Remove(client); 
+        Debug.Log("Client Disconnected");
     }
 }
 
