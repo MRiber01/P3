@@ -1,6 +1,8 @@
 import cv2
 import numpy as np
 
+from BodyParts import BodyPart
+
 #Variables to adjust:
 #The minimum size for detection of color
 area_size = 400
@@ -8,7 +10,7 @@ area_size = 400
 #Kernel size for scanning over images:
 kernel = np.ones((5, 5), np.uint8)
 
-#Threshold for finding colors:
+#Initial thresholds for finding colors:
 #Pink color (Ankle):
 pink_lower = np.array([160, 35, 100], np.uint8)
 pink_upper = np.array([170, 150, 255], np.uint8)
@@ -28,16 +30,16 @@ def find_body_part(img, point, body_part):
     color_upper = None
 
     match body_part:
-        case "ankle":
+        case BodyPart.Ankle.name:
             color_lower = pink_lower
             color_upper = pink_upper
-        case "hip":
+        case BodyPart.Hip.name:
             color_lower = red_lower
             color_upper = red_upper
-        case "knee":
+        case BodyPart.Knee.name:
             color_lower = yellow_lower
             color_upper = yellow_upper
-        case "shoulder":
+        case BodyPart.Shoulder.name:
             color_lower = blue_lower
             color_upper = blue_upper
 
@@ -61,13 +63,18 @@ def find_body_part(img, point, body_part):
 
     return img, point
 
+def adapt_color_threshold(img, point, body_part):
+    print("")
+
+
 def find_all_body_parts(img):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    body_parts = ["ankle", "hip", "knee", "shoulder"]
+    body_parts = [BodyPart.Ankle.name, BodyPart.Hip.name, BodyPart.Knee.name, BodyPart.Shoulder.name]
     points = [0,0,0,0]
 
     for i in range(4):
         img, points[i] = find_body_part(img, points[i], body_parts[i])
+        #adapt_color_threshold(img, points[i], body_parts[i])
 
     img = cv2.cvtColor(img, cv2.COLOR_HSV2BGR)
     return img, points

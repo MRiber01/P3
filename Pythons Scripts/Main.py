@@ -1,14 +1,8 @@
 import cv2
-from enum import Enum
 from Find_Colours import find_all_body_parts
 from Find_Angles import find_angles
+from BodyParts import BodyPart
 import Client
-
-class BodyPart(Enum):
-    Ankle = 0
-    Hip = 1
-    Knee = 2
-    Shoulder = 3
 
 def start():
     vid = cv2.VideoCapture(0)
