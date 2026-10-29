@@ -30,7 +30,7 @@ def start():
         print("Knee Angle: ", knee_angle)
         print("Hip Angle: ", hip_angle)
 
-        Client.send_data(client, points[BodyPart.Knee.value])
+        Client.send_data(client, points)
 
         cv2.imshow("Frame", frame)
         if cv2.waitKey(1) & 0xFF == ord('q'):
