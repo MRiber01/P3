@@ -16,8 +16,8 @@ def start():
         frame, points = find_all_body_parts(frame)
 
         print("Ankle Location: ", str(points[BodyPart.Ankle.value]) +
-              " Hip Location: ", str(points[BodyPart.Hip.value]) +
               " Knee Location: ", str(points[BodyPart.Knee.value]) +
+              " Hip Location: ", str(points[BodyPart.Hip.value]) +
               " Shoulder ", str(points[BodyPart.Shoulder.value]))
 
         knee_angle, hip_angle = find_angles(points)

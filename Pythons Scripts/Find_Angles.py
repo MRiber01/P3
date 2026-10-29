@@ -1,4 +1,5 @@
 import math
+from BodyParts import BodyPart
 
 def find_angle(angle_point, point_1, point_2):
     vector_1 = point_1[0] - angle_point[0], point_1[1] - angle_point[1]
@@ -19,10 +20,10 @@ def find_angle(angle_point, point_1, point_2):
     return angle
 
 def find_angles(points):
-    ankle_point = points[0]
-    hip_point = points[1]
-    knee_point = points[2]
-    shoulder_point = points[3]
+    ankle_point = points[BodyPart.Ankle.value]
+    knee_point = points[BodyPart.Knee.value]
+    hip_point = points[BodyPart.Hip.value]
+    shoulder_point = points[BodyPart.Shoulder.value]
 
     knee_angle = 0
     hip_angle = 0
