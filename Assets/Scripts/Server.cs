@@ -60,6 +60,10 @@ public class Server
             { 
                 string message = Encoding.UTF8.GetString(buffer, 0, bytesRead); 
                 Debug.Log("Message Received " + message);
+                
+                SplitIntoKoordinates koorSplitter = new SplitIntoKoordinates();
+                koorSplitter.SplitString(message);
+                
                 if (message == "whisper: Go To Sleep")
                 {
                     DisconnectClient(stream, client);

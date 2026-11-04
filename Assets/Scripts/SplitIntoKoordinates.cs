@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class SplitIntoKoordinates
+{
+    public List<float> SplitString(string locationStr)
+    {
+        // The characters which are used for splitting the string
+        string[] splitters = {"(", ")", "[", "]", " ", ","};
+        
+        // Count of substrings to be returned
+        int subStrings = 8; 
+
+        // Splitting the string
+        string[] locationList = locationStr.Split(splitters, subStrings, StringSplitOptions.RemoveEmptyEntries);
+        List<float> pointsXY = new List<float>();
+        
+        for (int i = 0; i < locationList.Length; i++)
+        {
+            float koordinate = float.Parse(locationList[i]);
+            pointsXY.Add(koordinate);
+            
+            if (koordinate == 0)
+            {
+                pointsXY.Add(koordinate);
+            }
+        }
+        
+        return pointsXY;
+    }
+}
