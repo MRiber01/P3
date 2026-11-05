@@ -33,12 +33,12 @@ def find_body_part(img, point, body_part):
         case BodyPart.Ankle.name:
             color_lower = pink_lower
             color_upper = pink_upper
-        case BodyPart.Hip.name:
-            color_lower = red_lower
-            color_upper = red_upper
         case BodyPart.Knee.name:
             color_lower = yellow_lower
             color_upper = yellow_upper
+        case BodyPart.Hip.name:
+            color_lower = red_lower
+            color_upper = red_upper
         case BodyPart.Shoulder.name:
             color_lower = blue_lower
             color_upper = blue_upper
@@ -69,7 +69,7 @@ def adapt_color_threshold(img, point, body_part):
 
 def find_all_body_parts(img):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    body_parts = [BodyPart.Ankle.name, BodyPart.Hip.name, BodyPart.Knee.name, BodyPart.Shoulder.name]
+    body_parts = [BodyPart.Ankle.name, BodyPart.Knee.name, BodyPart.Hip.name, BodyPart.Shoulder.name]
     points = [0,0,0,0]
 
     for i in range(4):

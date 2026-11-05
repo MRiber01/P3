@@ -46,7 +46,7 @@ public class PointLocation : MonoBehaviour
         else
         {
             Point.SetActive(true);
-            Point.transform.position = new Vector3(x, y, Point.transform.position.z);   
+            Point.transform.position = new Vector3(x, -y, Point.transform.position.z);   
         }
     }
 }
