@@ -4,20 +4,19 @@ using UnityEngine;
 
 public class PointLocation : MonoBehaviour
 {
-    private GameObject Ankle;
-    private GameObject Knee;
-    private GameObject Hip;
-    private GameObject Shoulder;
+    public GameObject Ankle;
+    public GameObject Knee;
+    public GameObject Hip;
+    public GameObject Shoulder;
+    
+    public LineRenderer AK_line;
+    public LineRenderer KH_line;
+    public LineRenderer HS_line;
     
     public List<float> koordinateArray;
     
     void Start()
     {
-        Ankle = GameObject.FindWithTag("Ankle");
-        Knee = GameObject.FindWithTag("Knee");
-        Hip = GameObject.FindWithTag("Hip");
-        Shoulder = GameObject.FindWithTag("Shoulder");
-        
         koordinateArray = new List<float>();
     }
     
@@ -37,6 +36,10 @@ public class PointLocation : MonoBehaviour
         SetPos(koordinateArray[2], koordinateArray[3], Knee);
         SetPos(koordinateArray[4], koordinateArray[5], Hip);
         SetPos(koordinateArray[6], koordinateArray[7], Shoulder);
+        
+        DrawLine(Ankle, Knee, AK_line);
+        DrawLine(Knee, Hip, KH_line);
+        DrawLine(Hip, Shoulder, HS_line);
     }
     
     void SetPos(float x, float y, GameObject Point)
@@ -49,4 +52,26 @@ public class PointLocation : MonoBehaviour
             Point.transform.position = new Vector3(x, -y, Point.transform.position.z);   
         }
     }
+    
+    
+    void DrawLine(GameObject startPoint, GameObject endPoint, LineRenderer line)
+    {
+        line.enabled = false;
+        
+        if (startPoint.activeSelf && endPoint.activeSelf)
+        {
+            Vector3 StartPos = startPoint.transform.position;
+            Vector3 EndPos = endPoint.transform.position;
+            
+            if (StartPos.x != 0 || StartPos.y != 0 && EndPos.x != 0 || EndPos.y != 0)
+            {
+                line.enabled = true;
+                line.SetPosition(0, StartPos);
+                line.SetPosition(1, EndPos);
+            }
+            else
+                line.enabled = false;
+        }
+    }
+    
 }
