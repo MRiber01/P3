@@ -6,7 +6,7 @@ import Client
 
 def start():
     vid = cv2.VideoCapture(0)
-    client = Client.start_client()
+    #client = Client.start_client()
     while True:
         ret, frame = vid.read()
         if not ret:
@@ -24,11 +24,11 @@ def start():
         print("Knee Angle: ", knee_angle)
         print("Hip Angle: ", hip_angle)
 
-        Client.send_data(client, points)
+        #Client.send_data(client, points)
 
         cv2.imshow("Frame", frame)
         if cv2.waitKey(1) & 0xFF == ord('q'):
-            Client.stop_client(client)
+            #Client.stop_client(client)
             break
 
     vid.release()

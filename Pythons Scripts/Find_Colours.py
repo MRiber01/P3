@@ -5,23 +5,23 @@ from BodyParts import BodyPart
 
 #Variables to adjust:
 #The minimum size for detection of color
-area_size = 600
+area_size = 400
 
 #Kernel size for scanning over images:
 kernel = np.ones((5, 5), np.uint8)
 
 #Initial thresholds for finding colors:
 #Pink color (Ankle):
-pink_lower = np.array([140, 0, 0], np.uint8)
-pink_upper = np.array([190, 255, 255], np.uint8)
+pink_lower = np.array([130, 0, 0], np.uint8)
+pink_upper = np.array([188, 255, 255], np.uint8)
 #Red color (Hip)
 red_lower = np.array([0, 120, 70], np.uint8)
-red_upper = np.array([10, 255, 255], np.uint8)
+red_upper = np.array([12, 255, 255], np.uint8)
 #Yellow color (Knee)
 yellow_lower = np.array([14, 100, 100], np.uint8)
 yellow_upper = np.array([35, 255, 255], np.uint8)
 #Blue color (Shoulder)
-blue_lower = np.array([75, 120, 0], np.uint8)
+blue_lower = np.array([85, 120, 0], np.uint8)
 blue_upper = np.array([100, 255, 255], np.uint8)
 
 
