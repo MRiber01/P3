@@ -13,19 +13,19 @@ kernel = np.ones((5, 5), np.uint8)
 #Initial thresholds for finding colors:
 #Pink color (Ankle):
 pink_lower = np.array([130, 0, 0], np.uint8)
-pink_upper = np.array([188, 255, 255], np.uint8)
+pink_upper = np.array([188, 130, 255], np.uint8)
 #Red color (Hip)
 red_lower = np.array([0, 120, 70], np.uint8)
-red_upper = np.array([12, 255, 255], np.uint8)
+red_upper = np.array([10, 255, 255], np.uint8)
 #Yellow color (Knee)
 yellow_lower = np.array([14, 100, 100], np.uint8)
 yellow_upper = np.array([35, 255, 255], np.uint8)
 #Blue color (Shoulder)
-blue_lower = np.array([85, 120, 0], np.uint8)
-blue_upper = np.array([100, 255, 255], np.uint8)
+blue_lower = np.array([80, 0, 150], np.uint8)
+blue_upper = np.array([100, 100, 255], np.uint8)
 
 
-def find_body_part(img, point, body_part):
+def find_body_part(img, body_part):
     color_lower = None
     color_upper = None
 
@@ -54,40 +54,33 @@ def find_body_part(img, point, body_part):
         area = cv2.contourArea(contour)
         if area > biggest_area:
             biggest_area = area
+
+    bounding_box = None
     for pic, contour in enumerate(contours):
         area = cv2.contourArea(contour)
-        #if area > area_size:
         if area >= biggest_area:
             x,y,w,h = cv2.boundingRect(contour)
-
-            img = cv2.rectangle(img, (x, y),
-                                (x + w, y + h),
-                                (0, 0, 0), 2)
-
-            cv2.putText(img, body_part, (x, y),
-                        cv2.FONT_HERSHEY_SIMPLEX, 1.0,
-                        (0, 0, 255))
-            point = (x + (w / 2), y + (h / 2))
-
-    return img, point
+            bounding_box = (x, y, w, h)
+    return bounding_box
 
 def threshold_picture(img, mask):
     thresholded = cv2.bitwise_and(img, img, mask=mask)
-    kernel = np.ones((20, 20), np.uint8)
-    eroded = cv2.erode(thresholded, kernel, iterations=1)
-    dilated = cv2.dilate(eroded, kernel, iterations=1)
+    kernel_erode = np.ones((10, 10), np.uint8)
+    kernel_dilate = np.ones((40, 40), np.uint8)
+    eroded = cv2.erode(thresholded, kernel_erode, iterations=1)
+    dilated = cv2.dilate(eroded, kernel_dilate, iterations=1)
 
     bgr = cv2.cvtColor(dilated, cv2.COLOR_HSV2BGR)
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY)[1]
-    """
+
     cv2.imshow('thresholded', thresholded)
     cv2.imshow('Eroded', eroded)
     cv2.imshow('bgr', bgr)
     cv2.imshow("Dilated", dilated)
     cv2.imshow("Binary", binary)
     cv2.waitKey(0)
-    """
+
     return binary
 
 
