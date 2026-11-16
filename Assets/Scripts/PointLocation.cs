@@ -53,7 +53,6 @@ public class PointLocation : MonoBehaviour
         }
     }
     
-    
     void DrawLine(GameObject startPoint, GameObject endPoint, LineRenderer line)
     {
         line.enabled = false;

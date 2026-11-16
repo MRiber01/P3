@@ -63,7 +63,7 @@ public class Server
             while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0) 
             { 
                 string message = Encoding.UTF8.GetString(buffer, 0, bytesRead); 
-                //Debug.Log("Message Received " + message);
+                Debug.Log("Message Received " + message);
                 
                 SplitIntoKoordinates koorSplitter = new SplitIntoKoordinates();
                 listOfXY = koorSplitter.SplitString(message);
