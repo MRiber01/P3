@@ -8,10 +8,10 @@ public class SplitIntoKoordinates
     public List<float> SplitString(string locationStr)
     {
         // The characters which are used for splitting the string
-        string[] splitters = {"(", ")", "[", "]", " ", ","};
+        string[] splitters = {"(", ")", "[", "]", "[(", ")]", " ", ","};
         
         // Count of substrings to be returned
-        int subStrings = 8; 
+        int subStrings = 9;
 
         // Splitting the string
         string[] locationList = locationStr.Split(splitters, subStrings, StringSplitOptions.RemoveEmptyEntries);
@@ -20,6 +20,7 @@ public class SplitIntoKoordinates
         for (int i = 0; i < locationList.Length; i++)
         {
             string koordinateString = locationList[i];
+            //Debug.Log(koordinateString);
             if (koordinateString != "None")
             {
                 float koordinateFloat = float.Parse(koordinateString);
