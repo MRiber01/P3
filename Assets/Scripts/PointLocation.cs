@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class PointLocation : MonoBehaviour
@@ -17,6 +19,13 @@ public class PointLocation : MonoBehaviour
     
     void Start()
     {
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+            Camera.main.transform.position = new Vector3(867, -490, 1169);
+        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            Camera.main.transform.position = new Vector3(536, -363, 1169);
+        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+            Camera.main.transform.position = new Vector3(536, -363, 1169);
+        
         koordinateArray = new List<float>();
     }
     
@@ -49,6 +58,8 @@ public class PointLocation : MonoBehaviour
         else
         {
             Point.SetActive(true);
+            x = scalePointPlacement(x);
+            y = scalePointPlacement(y);
             Point.transform.localPosition = new Vector3(x, -y, Point.transform.position.z);   
         }
     }
@@ -71,6 +82,18 @@ public class PointLocation : MonoBehaviour
             else
                 line.enabled = false;
         }
+    }
+
+    float scalePointPlacement(float point)
+    {
+        float scale = 7;
+        float newPoint = point;
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+        {
+            newPoint = point * scale;
+        }
+        
+        return newPoint;
     }
     
 }
