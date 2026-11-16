@@ -13,7 +13,7 @@ public class RunPython
         string currDirectory = "Scripts/";
         string pathToDirectory;
         
-        string pythonMainFile = "Pythons Scripts/Main.py";
+        string pythonMainFile = "/Main.py";
         string pathToFile;
         
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
@@ -26,7 +26,7 @@ public class RunPython
             {
                 ProcessStartInfo PSI = new ProcessStartInfo();
                 PSI.FileName = pathToFile;
-                PSI.WorkingDirectory = pathToDirectory;
+                //PSI.WorkingDirectory = pathToDirectory;
                 PSI.UseShellExecute = false;
                 PSI.RedirectStandardOutput = true;
                 PSI.RedirectStandardError = true;
