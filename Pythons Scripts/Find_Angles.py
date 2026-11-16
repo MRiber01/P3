@@ -28,10 +28,10 @@ def find_angles(points):
     hip_angle = 0
 
     #Check if all points for the knee angle is present
-    if ankle_point != 0 and knee_point != 0 and hip_point != 0:
+    if ankle_point != None and knee_point != None and hip_point != None:
         knee_angle = find_angle(knee_point, hip_point, ankle_point)
     # Check if all points for the hip angle is present
-    if shoulder_point != 0 and hip_point != 0 and knee_point != 0:
+    if shoulder_point != None and hip_point != None and knee_point != None:
         hip_angle = find_angle(hip_point, shoulder_point, knee_point)
 
     return knee_angle, hip_angle

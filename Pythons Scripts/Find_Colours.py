@@ -12,40 +12,36 @@ kernel = np.ones((5, 5), np.uint8)
 
 #Initial thresholds for finding colors:
 #Pink color (Ankle):
-pink_lower = np.array([130, 0, 0], np.uint8)
-pink_upper = np.array([188, 130, 255], np.uint8)
+pink_lower = np.array([70, 100, 0], np.uint8)
+pink_upper = np.array([90, 255, 255], np.uint8)
 #Red color (Hip)
-red_lower = np.array([0, 120, 70], np.uint8)
-red_upper = np.array([10, 255, 255], np.uint8)
+red_lower1 = np.array([0, 120, 100], np.uint8)
+red_upper1 = np.array([15, 255, 255], np.uint8)
+red_lower2 = np.array([170, 120, 100], np.uint8)
+red_upper2 = np.array([180, 255, 255], np.uint8)
 #Yellow color (Knee)
-yellow_lower = np.array([14, 100, 100], np.uint8)
-yellow_upper = np.array([35, 255, 255], np.uint8)
+yellow_lower = np.array([15, 100, 100], np.uint8)
+yellow_upper = np.array([30, 255, 255], np.uint8)
 #Blue color (Shoulder)
-blue_lower = np.array([80, 0, 150], np.uint8)
-blue_upper = np.array([100, 100, 255], np.uint8)
-
+blue_lower = np.array([90, 50, 100], np.uint8)
+blue_upper = np.array([110, 255, 255], np.uint8)
 
 def find_body_part(img, body_part):
-    color_lower = None
-    color_upper = None
+    img = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 
     match body_part:
         case BodyPart.Ankle.name:
-            color_lower = pink_lower
-            color_upper = pink_upper
+            color_mask = cv2.inRange(img, pink_lower, pink_upper)
         case BodyPart.Knee.name:
-            color_lower = yellow_lower
-            color_upper = yellow_upper
+            color_mask = cv2.inRange(img, yellow_lower, yellow_upper)
         case BodyPart.Hip.name:
-            color_lower = red_lower
-            color_upper = red_upper
+            red_mask1 = cv2.inRange(img, red_lower1, red_upper1)
+            red_mask2 = cv2.inRange(img, red_lower2, red_upper2)
+            color_mask = red_mask1+red_mask2
         case BodyPart.Shoulder.name:
-            color_lower = blue_lower
-            color_upper = blue_upper
+            color_mask = cv2.inRange(img, blue_lower, blue_upper)
 
-    color_mask = cv2.inRange(img, color_lower, color_upper)
-    color_mask = cv2.dilate(color_mask, kernel)
-    thresh_img = threshold_picture(img, color_mask)
+    thresh_img = threshold_picture(img, color_mask, body_part)
 
     object_mask = cv2.inRange(thresh_img, 255, 255)
     biggest_area = area_size
@@ -63,10 +59,10 @@ def find_body_part(img, body_part):
             bounding_box = (x, y, w, h)
     return bounding_box
 
-def threshold_picture(img, mask):
+def threshold_picture(img, mask, body_part):
     thresholded = cv2.bitwise_and(img, img, mask=mask)
-    kernel_erode = np.ones((10, 10), np.uint8)
-    kernel_dilate = np.ones((40, 40), np.uint8)
+    kernel_erode = np.ones((25, 25), np.uint8)
+    kernel_dilate = np.ones((20, 20), np.uint8)
     eroded = cv2.erode(thresholded, kernel_erode, iterations=1)
     dilated = cv2.dilate(eroded, kernel_dilate, iterations=1)
 
@@ -74,12 +70,12 @@ def threshold_picture(img, mask):
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY)[1]
 
-    cv2.imshow('thresholded', thresholded)
-    cv2.imshow('Eroded', eroded)
-    cv2.imshow('bgr', bgr)
-    cv2.imshow("Dilated", dilated)
-    cv2.imshow("Binary", binary)
-    cv2.waitKey(0)
+    #cv2.imshow('thresholded,'+ body_part, thresholded)
+    #cv2.imshow('Eroded', eroded)
+    #cv2.imshow('bgr', bgr)
+    #cv2.imshow("Dilated", dilated)
+    #cv2.imshow("Binary", binary)
+    #cv2.waitKey(0)
 
     return binary
 

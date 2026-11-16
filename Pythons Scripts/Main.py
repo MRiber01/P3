@@ -2,9 +2,8 @@ import cv2
 import Tracking
 import Client
 
-from Find_Colours import find_body_part
-from Find_Colours import find_all_body_parts
 from Find_Angles import find_angles
+from Find_Colours import find_body_part
 from BodyParts import BodyPart
 
 def start():
@@ -36,11 +35,11 @@ def start():
               " Hip Location: ", str(location_points[BodyPart.Hip.value]) +
               " Knee Location: ", str(location_points[BodyPart.Knee.value]) +
               " Shoulder ", str(location_points[BodyPart.Shoulder.value]))
-        """
+
         knee_angle, hip_angle = find_angles(location_points)
         print("Knee Angle: ", knee_angle)
         print("Hip Angle: ", hip_angle)
-        """
+
         #Client.send_data(client, points)
 
         cv2.imshow("Frame", frame)
