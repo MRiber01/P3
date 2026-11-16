@@ -19,12 +19,16 @@ public class SplitIntoKoordinates
         
         for (int i = 0; i < locationList.Length; i++)
         {
-            float koordinate = float.Parse(locationList[i]);
-            pointsXY.Add(koordinate);
-            
-            if (koordinate == 0)
+            string koordinateString = locationList[i];
+            if (koordinateString != "None")
             {
-                pointsXY.Add(koordinate);
+                float koordinateFloat = float.Parse(koordinateString);
+                pointsXY.Add(koordinateFloat);
+            }
+            else
+            {
+                pointsXY.Add(0);
+                pointsXY.Add(0);
             }
         }
         

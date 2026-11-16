@@ -8,7 +8,7 @@ from BodyParts import BodyPart
 
 def start():
     vid = cv2.VideoCapture(0)
-    #client = Client.start_client()
+    client = Client.start_client()
     location_points = [None, None, None, None]
     trackers = [None, None, None, None]
     body_parts = [BodyPart.Ankle, BodyPart.Knee, BodyPart.Hip, BodyPart.Shoulder]
@@ -27,10 +27,6 @@ def start():
                 frame, trackers[body_part.value], location_points[body_part.value] = (
                     Tracking.update_tracker(frame, trackers[body_part.value], body_part.name))
 
-
-        #img, trackers, location_points = Tracking.update_all_trackers(frame, trackers)
-        #frame, points = find_all_body_parts(frame)
-
         print("Ankle Location: ", str(location_points[BodyPart.Ankle.value]) +
               " Hip Location: ", str(location_points[BodyPart.Hip.value]) +
               " Knee Location: ", str(location_points[BodyPart.Knee.value]) +
@@ -40,12 +36,12 @@ def start():
         print("Knee Angle: ", knee_angle)
         print("Hip Angle: ", hip_angle)
 
-        #Client.send_data(client, points)
+        Client.send_data(client, location_points)
 
         cv2.imshow("Frame", frame)
 
         if cv2.waitKey(1) & 0xFF == ord('q'):
-            #Client.stop_client(client)
+            Client.stop_client(client)
             break
 
     vid.release()
