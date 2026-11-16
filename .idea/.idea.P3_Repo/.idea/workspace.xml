@@ -11,6 +11,9 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PointLocation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PointLocation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/SplitIntoKoordinates.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SplitIntoKoordinates.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pythons Scripts/Find_Colours.py" beforeDir="false" afterPath="$PROJECT_DIR$/Pythons Scripts/Find_Colours.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pythons Scripts/Main.py" beforeDir="false" afterPath="$PROJECT_DIR$/Pythons Scripts/Main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

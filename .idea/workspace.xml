@@ -8,6 +8,9 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PointLocation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PointLocation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/SplitIntoKoordinates.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SplitIntoKoordinates.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pythons Scripts/Find_Colours.py" beforeDir="false" afterPath="$PROJECT_DIR$/Pythons Scripts/Find_Colours.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Pythons Scripts/Main.py" beforeDir="false" afterPath="$PROJECT_DIR$/Pythons Scripts/Main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,6 +76,6 @@
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/P3_Repo$Find_Angles.coverage" NAME="Find_Angles Coverage Results" MODIFIED="1793794515301" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Pythons Scripts" />
     <SUITE FILE_PATH="coverage/P3_Repo$Find_Colours.coverage" NAME="Find_Colours Coverage Results" MODIFIED="1793804669337" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Pythons Scripts" />
-    <SUITE FILE_PATH="coverage/P3_Repo$Main.coverage" NAME="Main Coverage Results" MODIFIED="1794825972088" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Pythons Scripts" />
+    <SUITE FILE_PATH="coverage/P3_Repo$Main.coverage" NAME="Main Coverage Results" MODIFIED="1794835244371" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/Pythons Scripts" />
   </component>
 </project>

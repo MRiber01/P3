@@ -24,7 +24,7 @@ public class PointLocation : MonoBehaviour
     {
         if (Server.ClientConnected == true)
             koordinateArray = Server.listOfXY;
-        else
+        else if (koordinateArray.Count == 0)
         {
             for (int i = 0; i < 8; i++)
             {
