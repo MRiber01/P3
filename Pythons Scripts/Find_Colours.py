@@ -82,7 +82,7 @@ def threshold_picture(img, mask, body_part):
 
 def find_all_body_parts(img):
     img = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-    body_parts = [BodyPart.Ankle.name, BodyPart.Hip.name, BodyPart.Knee.name, BodyPart.Shoulder.name]
+    body_parts = [BodyPart.Ankle.name, BodyPart.Knee.name, BodyPart.Hip.name, BodyPart.Shoulder.name]
     points = [0,0,0,0]
 
     for i in range(4):

@@ -11,6 +11,9 @@ public class Server
     private TcpListener listener; 
     private List<TcpClient> clients = new List<TcpClient>();
     private bool isStopping = false;
+    
+    public static List<float> listOfXY;
+    public static bool ClientConnected = false;
         
     public void Start(int port)
     { 
@@ -37,6 +40,7 @@ public class Server
             { 
                 TcpClient client = listener.AcceptTcpClient(); 
                 clients.Add(client); Debug.Log("Client Connected");
+                ClientConnected = true;
                 Thread clientThread = new Thread(() => HandleClient(client)); 
                 clientThread.Start();
             }
@@ -59,7 +63,11 @@ public class Server
             while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0) 
             { 
                 string message = Encoding.UTF8.GetString(buffer, 0, bytesRead); 
-                Debug.Log("Message Received " + message);
+                //Debug.Log("Message Received " + message);
+                
+                SplitIntoKoordinates koorSplitter = new SplitIntoKoordinates();
+                listOfXY = koorSplitter.SplitString(message);
+                
                 if (message == "whisper: Go To Sleep")
                 {
                     DisconnectClient(stream, client);
@@ -82,6 +90,7 @@ public class Server
         client.Close(); 
         clients.Remove(client); 
         Debug.Log("Client Disconnected");
+        ClientConnected = false;
     }
 }
 
