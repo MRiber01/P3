@@ -5,7 +5,7 @@ from BodyParts import BodyPart
 
 #Variables to adjust:
 #The minimum size for detection of color
-area_size = 5
+area_size = 10
 
 #Kernel size for scanning over images:
 kernel = np.ones((5, 5), np.uint8)
