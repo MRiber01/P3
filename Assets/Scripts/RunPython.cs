@@ -10,23 +10,41 @@ public class RunPython
 {
     public static void checkComputer()
     {
-        string currDirectory = "Scripts/";
-        string pathToDirectory;
+        string pythonMainFile = "Pythons Scripts/Main.py";
+        string pathToFile;
+        pathToFile = Path.GetFullPath(pythonMainFile);
+
+        try
+        {
+            ProcessStartInfo PSI = new ProcessStartInfo();
+            PSI.FileName = pathToFile;
+            PSI.UseShellExecute = false;
+            PSI.RedirectStandardOutput = true;
+            PSI.RedirectStandardError = true;
+            PSI.CreateNoWindow = true;
+                
+            Process.Start(PSI);
+            Debug.Log("Process started");
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
         
-        string pythonMainFile = "/Main.py";
+        /*
+        string pythonMainFile = "Pythons Scripts/Main.py";
         string pathToFile;
         
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
             // Your mac code here.
-            pathToDirectory = Path.GetFullPath(currDirectory);
             pathToFile = Path.GetFullPath(pythonMainFile);
 
             try
             {
                 ProcessStartInfo PSI = new ProcessStartInfo();
                 PSI.FileName = pathToFile;
-                //PSI.WorkingDirectory = pathToDirectory;
                 PSI.UseShellExecute = false;
                 PSI.RedirectStandardOutput = true;
                 PSI.RedirectStandardError = true;
@@ -46,13 +64,31 @@ public class RunPython
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
             pathToFile = Path.GetFullPath(pythonMainFile);
-            Debug.Log("Windows: " + pathToFile);
+
+            try
+            {
+                ProcessStartInfo PSI = new ProcessStartInfo();
+                PSI.FileName = pathToFile;
+                PSI.UseShellExecute = false;
+                PSI.RedirectStandardOutput = true;
+                PSI.RedirectStandardError = true;
+                PSI.CreateNoWindow = true;
+                
+                Process.Start(PSI);
+                Debug.Log("Process started");
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
             // linux code here
             Debug.Log("Linux: ");
         }
+    */
     }
     
     public string findFilePath(string path, string file)
