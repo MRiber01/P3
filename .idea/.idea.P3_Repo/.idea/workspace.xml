@@ -7,11 +7,7 @@
     <configurations />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f5327cc5-2708-494d-b8a8-570264cf0526" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/RunPython.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/RunPython.cs" afterDir="false" />
-    </list>
+    <list default="true" id="f5327cc5-2708-494d-b8a8-570264cf0526" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -108,7 +104,7 @@
       <workItem from="1794491881800" duration="443000" />
       <workItem from="1794492354049" duration="4630000" />
       <workItem from="1794497032680" duration="2906000" />
-      <workItem from="1794818100196" duration="3222000" />
+      <workItem from="1794818100196" duration="3935000" />
     </task>
     <servers />
   </component>

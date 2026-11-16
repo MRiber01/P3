@@ -16,7 +16,7 @@ public class RunPython
 
         try
         {
-            ProcessStartInfo PSI = new ProcessStartInfo();
+            ProcessStartInfo PSI = new ProcessStartInfo("python");
             PSI.FileName = pathToFile;
             PSI.UseShellExecute = false;
             PSI.RedirectStandardOutput = true;
