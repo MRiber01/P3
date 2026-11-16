@@ -49,7 +49,7 @@ public class PointLocation : MonoBehaviour
         else
         {
             Point.SetActive(true);
-            Point.transform.position = new Vector3(x, -y, Point.transform.position.z);   
+            Point.transform.localPosition = new Vector3(x, -y, Point.transform.position.z);   
         }
     }
     
@@ -59,8 +59,8 @@ public class PointLocation : MonoBehaviour
         
         if (startPoint.activeSelf && endPoint.activeSelf)
         {
-            Vector3 StartPos = startPoint.transform.position;
-            Vector3 EndPos = endPoint.transform.position;
+            Vector3 StartPos = startPoint.transform.localPosition;
+            Vector3 EndPos = endPoint.transform.localPosition;
             
             if (StartPos.x != 0 || StartPos.y != 0 && EndPos.x != 0 || EndPos.y != 0)
             {
