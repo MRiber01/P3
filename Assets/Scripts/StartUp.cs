@@ -16,14 +16,12 @@ public class StartUp : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        if (Server.ClientConnected == true)
-            RunPython.StopProcesses();
+        //if (Server.ClientConnected == true) RunPython.StopProcesses();
     }
     
     private void OnDestroy()
     {
-        if (Server.ClientConnected == true)
-            RunPython.KillProcess();
+        //if (Server.ClientConnected == true) RunPython.KillProcess();
         
         server.Stop();
         server = null;
