@@ -38,7 +38,6 @@ public class Server
         { 
             try 
             { 
-                //RunPython.checkComputer();
                 TcpClient client = listener.AcceptTcpClient(); 
                 clients.Add(client); Debug.Log("Client Connected");
                 ClientConnected = true;
@@ -89,7 +88,7 @@ public class Server
     {
         stream.Close(); 
         client.Close(); 
-        clients.Remove(client); 
+        clients.Remove(client);
         Debug.Log("Client Disconnected");
         ClientConnected = false;
     }

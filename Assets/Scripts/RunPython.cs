@@ -4,39 +4,28 @@ using System.IO;
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
+using Debug = UnityEngine.Debug;
 
-public class RunPython : MonoBehaviour
+public class RunPython
 {
-    [Serializable]
-    public class PythonScript
-    {
-        public string name;
-        public string path;
-        public string arguments;
-        public bool launchOnStart = true;
-    }
-
     public string pythonExecutable = "python";
-    public List<PythonScript> scripts = new List<PythonScript>();
-    public float startupDelay = 1f;
-    public bool stopOnExit = true;
+    //public List<PythonScript> scripts = new List<PythonScript>();
+    //public float startupDelay = 1f;
+    public static bool stopOnExit = true;
 
-    private readonly List<Process> processes = new List<Process>();
-    private bool shuttingDown;
+    //private readonly List<Process> processes = new List<Process>();
+    private static bool shuttingDown;
+    private static Process process = new Process();
 
-    private IEnumerator Start()
+    public static void LaunchPythonScript()
     {
-        yield return new WaitForSecondsRealtime(startupDelay);
-
-        foreach (var script in scripts)
-        {
-            if (script.launchOnStart)
-                Launch(script);
-        }
+        PythonScript script = new PythonScript("Main.py", "/Users/emmahyldager/MED3 P3 Repo/P3_Repo/Pythons Scripts/Main.py", "", true);
+        Launch(script);
     }
 
-    private void Launch(PythonScript script)
+    private static void Launch(PythonScript script)
     {
+        Debug.Log(script.name + " " + script.arguments + " " + script.path);
         if (string.IsNullOrWhiteSpace(script.path))
             return;
 
@@ -52,9 +41,11 @@ public class RunPython : MonoBehaviour
 
         try
         {
+            Debug.Log("where am i?");
+            
             var info = new ProcessStartInfo
             {
-                FileName = pythonExecutable,
+                FileName = "/Users/emmahyldager/MED3 P3 Repo/P3_Repo/.venv/bin/python",
                 Arguments = $"\"{path}\" {script.arguments}",
                 WorkingDirectory = Path.GetDirectoryName(path),
                 UseShellExecute = false,
@@ -62,19 +53,17 @@ public class RunPython : MonoBehaviour
                 RedirectStandardOutput = false,
                 RedirectStandardError = false
             };
-
-            var process = Process.Start(info);
-
-            if (process != null)
-                processes.Add(process);
+            
+            UnityEngine.Debug.Log("Im over here now!");
+            process = Process.Start(info);
         }
         catch (Exception e)
         {
             UnityEngine.Debug.LogError($"Failed to start {script.name}: {e.Message}");
         }
     }
-
-    private void StopProcesses()
+    
+    public static void StopProcesses()
     {
         if (shuttingDown)
             return;
@@ -84,24 +73,19 @@ public class RunPython : MonoBehaviour
         if (!stopOnExit)
             return;
 
-        foreach (var process in processes)
+        try
         {
-            try
-            {
-                if (!process.HasExited)
-                    process.Kill();
-            }
-            catch (Exception e)
-            {
-                UnityEngine.Debug.LogWarning(e.Message);
-            }
-            finally
-            {
-                process.Dispose();
-            }
+            if (!process.HasExited)
+                process.Kill();
         }
-
-        processes.Clear();
+        catch (Exception e)
+        {
+            UnityEngine.Debug.LogWarning(e.Message);
+        }
+        finally
+        {
+            process.Dispose();
+        }
     }
 
     private void OnApplicationQuit()
