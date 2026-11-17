@@ -41,8 +41,6 @@ public class RunPython
 
         try
         {
-            Debug.Log("where am i?");
-            
             var info = new ProcessStartInfo
             {
                 FileName = "/Users/emmahyldager/MED3 P3 Repo/P3_Repo/.venv/bin/python",
@@ -53,8 +51,6 @@ public class RunPython
                 RedirectStandardOutput = false,
                 RedirectStandardError = false
             };
-            
-            UnityEngine.Debug.Log("Im over here now!");
             process = Process.Start(info);
         }
         catch (Exception e)
@@ -65,6 +61,8 @@ public class RunPython
     
     public static void StopProcesses()
     {
+        process.Kill();
+        
         if (shuttingDown)
             return;
 
@@ -88,14 +86,9 @@ public class RunPython
         }
     }
 
-    private void OnApplicationQuit()
+    public static void KillProcess()
     {
-        StopProcesses();
-    }
-
-    private void OnDestroy()
-    {
-        StopProcesses();
+        process.Kill();
     }
     
     

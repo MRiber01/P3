@@ -9,10 +9,7 @@ public class StartUp : MonoBehaviour
     {
         server = new Server();
         server.Start(5000);
-    }
-
-    void FixedUpdate()
-    {
+        
         if (Server.ClientConnected == false)
             RunPython.LaunchPythonScript();
     }
@@ -25,6 +22,9 @@ public class StartUp : MonoBehaviour
     
     private void OnDestroy()
     {
+        if (Server.ClientConnected == true)
+            RunPython.KillProcess();
+        
         server.Stop();
         server = null;
     }

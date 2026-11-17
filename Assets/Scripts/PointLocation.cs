@@ -27,19 +27,19 @@ public class PointLocation : MonoBehaviour
             Camera.main.transform.position = new Vector3(536, -363, 1169);
         
         koordinateArray = new List<float>();
-    }
-    
-    void Update()
-    {
-        if (Server.ClientConnected == true)
-            koordinateArray = Server.listOfXY;
-        else if (koordinateArray.Count == 0)
+        if (koordinateArray.Count == 0)
         {
             for (int i = 0; i < 8; i++)
             {
                 koordinateArray.Add(0);
             }
         }
+    }
+    
+    void Update()
+    {
+        if (Server.ClientConnected == true)
+            koordinateArray = Server.listOfXY;
             
         SetPos(koordinateArray[0], koordinateArray[1], Ankle);
         SetPos(koordinateArray[2], koordinateArray[3], Knee);
