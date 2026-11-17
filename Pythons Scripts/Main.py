@@ -14,6 +14,8 @@ def start():
     body_parts = [BodyPart.Ankle, BodyPart.Knee, BodyPart.Hip, BodyPart.Shoulder]
     while True:
         ret, frame = vid.read()
+        frame = cv2.resize(frame, (256,144), interpolation=cv2.INTER_AREA)
+
         if not ret:
             print("Video Ended")
             break
@@ -38,7 +40,7 @@ def start():
 
         Client.send_data(client, location_points)
 
-        cv2.imshow("Frame", frame)
+        cv2.imshow("frame", frame)
 
         if cv2.waitKey(1) & 0xFF == ord('q'):
             Client.stop_client(client)

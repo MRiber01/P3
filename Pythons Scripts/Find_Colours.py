@@ -5,7 +5,7 @@ from BodyParts import BodyPart
 
 #Variables to adjust:
 #The minimum size for detection of color
-area_size = 400
+area_size = 10
 
 #Kernel size for scanning over images:
 kernel = np.ones((5, 5), np.uint8)
@@ -61,8 +61,8 @@ def find_body_part(img, body_part):
 
 def threshold_picture(img, mask, body_part):
     thresholded = cv2.bitwise_and(img, img, mask=mask)
-    kernel_erode = np.ones((25, 25), np.uint8)
-    kernel_dilate = np.ones((20, 20), np.uint8)
+    kernel_erode = np.ones((5, 5), np.uint8)
+    kernel_dilate = np.ones((10, 10), np.uint8)
     eroded = cv2.erode(thresholded, kernel_erode, iterations=1)
     dilated = cv2.dilate(eroded, kernel_dilate, iterations=1)
 
