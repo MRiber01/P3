@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class PointLocation : MonoBehaviour
@@ -17,6 +19,13 @@ public class PointLocation : MonoBehaviour
     
     void Start()
     {
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+            Camera.main.transform.position = new Vector3(867, -490, 1169);
+        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            Camera.main.transform.position = new Vector3(536, -363, 1169);
+        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+            Camera.main.transform.position = new Vector3(536, -363, 1169);
+        
         koordinateArray = new List<float>();
     }
     
@@ -24,7 +33,7 @@ public class PointLocation : MonoBehaviour
     {
         if (Server.ClientConnected == true)
             koordinateArray = Server.listOfXY;
-        else
+        else if (koordinateArray.Count == 0)
         {
             for (int i = 0; i < 8; i++)
             {
@@ -49,10 +58,11 @@ public class PointLocation : MonoBehaviour
         else
         {
             Point.SetActive(true);
-            Point.transform.position = new Vector3(x, -y, Point.transform.position.z);   
+            x = scalePointPlacement(x);
+            y = scalePointPlacement(y);
+            Point.transform.localPosition = new Vector3(x, -y, Point.transform.position.z);   
         }
     }
-    
     
     void DrawLine(GameObject startPoint, GameObject endPoint, LineRenderer line)
     {
@@ -60,8 +70,8 @@ public class PointLocation : MonoBehaviour
         
         if (startPoint.activeSelf && endPoint.activeSelf)
         {
-            Vector3 StartPos = startPoint.transform.position;
-            Vector3 EndPos = endPoint.transform.position;
+            Vector3 StartPos = startPoint.transform.localPosition;
+            Vector3 EndPos = endPoint.transform.localPosition;
             
             if (StartPos.x != 0 || StartPos.y != 0 && EndPos.x != 0 || EndPos.y != 0)
             {
@@ -72,6 +82,18 @@ public class PointLocation : MonoBehaviour
             else
                 line.enabled = false;
         }
+    }
+
+    float scalePointPlacement(float point)
+    {
+        float scale = 7;
+        float newPoint = point;
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+        {
+            newPoint = point * scale;
+        }
+        
+        return newPoint;
     }
     
 }

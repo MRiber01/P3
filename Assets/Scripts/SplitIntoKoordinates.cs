@@ -8,10 +8,10 @@ public class SplitIntoKoordinates
     public List<float> SplitString(string locationStr)
     {
         // The characters which are used for splitting the string
-        string[] splitters = {"(", ")", "[", "]", " ", ","};
+        string[] splitters = {"(", ")", "[", "]", "[(", ")]", " ", ","};
         
         // Count of substrings to be returned
-        int subStrings = 8; 
+        int subStrings = 9;
 
         // Splitting the string
         string[] locationList = locationStr.Split(splitters, subStrings, StringSplitOptions.RemoveEmptyEntries);
@@ -19,15 +19,51 @@ public class SplitIntoKoordinates
         
         for (int i = 0; i < locationList.Length; i++)
         {
-            float koordinate = float.Parse(locationList[i]);
-            pointsXY.Add(koordinate);
-            
-            if (koordinate == 0)
+            string koordinateString = locationList[i];
+            //Debug.Log(koordinateString);
+            if (koordinateString != "None")
             {
-                pointsXY.Add(koordinate);
+                float koordinateFloat = float.Parse(koordinateString);
+                pointsXY.Add(koordinateFloat);
+            }
+            else
+            {
+                pointsXY.Add(0);
+                pointsXY.Add(0);
             }
         }
         
         return pointsXY;
     }
+
+    /*void AddNReplaceKoorInList (List<float> pointsXY, string koordinateString, int index)
+    {
+        if (pointsXY.Count < 8)
+                    {
+                        if (koordinateString != "None")
+                        {
+                            float koordinateFloat = float.Parse(koordinateString);
+                            pointsXY.Add(koordinateFloat);
+                        }
+                        else
+                        {
+                            pointsXY.Add(0);
+                            pointsXY.Add(0);
+                        }
+                    }
+                    else if (pointsXY.Count > 8)
+                    {
+                        if (koordinateString != "None")
+                        {
+                            float koordinateFloat = float.Parse(koordinateString);
+                            pointsXY[i] = koordinateFloat;
+                        }
+                        else
+                        {
+                            pointsXY[i] = 0;
+                            i++;
+                            pointsXY[i] = 0;
+                        }
+                    }
+    }*/
 }
