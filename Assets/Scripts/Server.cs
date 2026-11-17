@@ -63,16 +63,17 @@ public class Server
             while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0) 
             { 
                 string message = Encoding.UTF8.GetString(buffer, 0, bytesRead); 
-                Debug.Log("Message Received " + message);
-                
-                SplitIntoKoordinates koorSplitter = new SplitIntoKoordinates();
-                listOfXY = koorSplitter.SplitString(message);
+                //Debug.Log("Message Received " + message);
                 
                 if (message == "whisper: Go To Sleep")
                 {
                     DisconnectClient(stream, client);
                     break;
                 }
+                SplitIntoKoordinates koorSplitter = new SplitIntoKoordinates();
+                listOfXY = koorSplitter.SplitString(message);
+                
+                
                 
                 byte[] response = Encoding.UTF8.GetBytes("Echo: " + message); 
                 stream.Write(response, 0, response.Length);

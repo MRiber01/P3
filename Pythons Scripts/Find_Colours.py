@@ -23,7 +23,7 @@ red_upper2 = np.array([180, 255, 255], np.uint8)
 yellow_lower = np.array([15, 100, 100], np.uint8)
 yellow_upper = np.array([30, 255, 255], np.uint8)
 #Blue color (Shoulder)
-blue_lower = np.array([90, 50, 100], np.uint8)
+blue_lower = np.array([90, 100, 120], np.uint8)
 blue_upper = np.array([110, 255, 255], np.uint8)
 
 def find_body_part(img, body_part):

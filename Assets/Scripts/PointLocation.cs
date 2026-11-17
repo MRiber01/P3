@@ -22,7 +22,7 @@ public class PointLocation : MonoBehaviour
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             Camera.main.transform.position = new Vector3(867, -490, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            Camera.main.transform.position = new Vector3(536, -363, 1169);
+            Camera.main.transform.position = new Vector3(1280, -782, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             Camera.main.transform.position = new Vector3(536, -363, 1169);
         
