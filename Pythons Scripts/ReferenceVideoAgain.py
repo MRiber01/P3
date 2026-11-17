@@ -13,48 +13,66 @@ fps = video.get(cv2.CAP_PROP_FPS)
 print(f"Frames: {frames}")
 print(f"FPS:{fps}")
 
-try: 
-    if not os.path.exists('data'):
-        os.makedirs('data')
 
-except OSError:
-    print('fejl....')
 
-currentframe = 0 
+def frame_folder():
+    save_path = os.path.join(
+        "Assets",
+        "Material",
+        "ReferenceFramesVideo"
+    )
 
-#show all frames from the video 
-#while (True):
-#    ret, frame = video.read()
+    if not os.path.exists(save_path):
+        os.makedirs(save_path)
 
-#    if ret:
-#        name = '.data/frame' + str(currentframe) + '.jpg'
-#        print ('Creating...' + name)
+    return save_path
 
-#        cv2.imwrite(name, frame)
+def save_frames(video):
+    save_path = frame_folder()
 
-#        currentframe +=1
-#    else:
-#        break
+    currentframe = 0 
 
-#how to save the frames in file?
-#save_path = os.path.join()
+    while True:
+        ret, frame = video.read()
 
-while True:
-    ret, frame = video.read()
+        if not ret:
+            break
 
-    if not ret:
-        break
+        filename = os.path.join(
+            save_path,
+            f"frame{currentframe}.jpg"
+        )
 
-    frame, points = find_all_body_parts(frame)
-    knee_angle, hip_angle = find_angles(points)
+        cv2.imwrite(filename, frame)
 
-    print("KneeAngle:", round(knee_angle,2))
-    print("HipAngle:", round(hip_angle,2))
+        currentframe +=1
 
-    cv2.imshow("Video", frame)
+    print(f"{currentframe} frames saved")
 
-    if cv2.waitKey(9) & 0xFF == ord('q'):
-        break
+def analyse_refvid(video):
+    while True:
+        ret, frame = video.read()
 
+        if not ret:
+            break
+
+        frame, points = find_all_body_parts(frame)
+        #print(points)
+        knee_angle, hip_angle = find_angles(points)
+
+        print("KneeAngle:", round(knee_angle,2))
+        print("HipAngle:", round(hip_angle,2))
+
+        cv2.imshow("Video", frame)
+
+        if cv2.waitKey(25) & 0xFF == ord('q'):
+            break
+
+frame_folder()
+save_frames(video)
+
+video = cv2.VideoCapture("Assets/Material/ReferenceVideo.mp4")
+
+analyse_refvid(video)
 video.release()
 cv2.destroyAllWindows()
