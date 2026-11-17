@@ -38,7 +38,7 @@ public class Server
         { 
             try 
             { 
-                RunPython.checkComputer();
+                //RunPython.checkComputer();
                 TcpClient client = listener.AcceptTcpClient(); 
                 clients.Add(client); Debug.Log("Client Connected");
                 ClientConnected = true;
