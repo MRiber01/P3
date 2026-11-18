@@ -26,19 +26,22 @@ public class PointLocation : MonoBehaviour
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             Camera.main.transform.position = new Vector3(536, -363, 1169);
 
-        koordinateArray = new List<float> { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f};
+        koordinateArray = new List<float> { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f };
     }
     
     void Update()
     {
         if (Server.ClientConnected == true)
-            koordinateArray = Server.listOfXY;
-
-        for (int i = 0; i < koordinateArray.Count; i++)
         {
-            if (koordinateArray[i] == float.NaN)
+            koordinateArray = Server.listOfXY;
+        }
+
+        if (koordinateArray.Count != 8)
+        {
+            for (int i = 0; i < 8; i++)
             {
-                print("Not a number - error");
+                print(koordinateArray[i]);
+                koordinateArray[i] = 0f;
             }
         }
         
@@ -91,7 +94,8 @@ public class PointLocation : MonoBehaviour
         float newPoint = point;
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
-            newPoint = point * scale;
+            newPoint = point + 1;
+            newPoint *= scale;
         }
         
         return newPoint;
