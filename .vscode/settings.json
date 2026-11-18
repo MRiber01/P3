@@ -67,5 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "P3.slnx"
+    "dotnet.defaultSolution": "Med3-Projects.slnx",
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }

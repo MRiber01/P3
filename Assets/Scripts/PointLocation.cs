@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class PointLocation : MonoBehaviour
 {
+    public Camera exerciseCamera;
     public GameObject Ankle;
     public GameObject Knee;
     public GameObject Hip;
@@ -20,11 +21,11 @@ public class PointLocation : MonoBehaviour
     void Start()
     {
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-            Camera.main.transform.position = new Vector3(867, -490, 1169);
+            exerciseCamera.transform.position = new Vector3(867, -490, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            Camera.main.transform.position = new Vector3(1280, -782, 1169);
+            exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            Camera.main.transform.position = new Vector3(536, -363, 1169);
+            exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
         
         koordinateArray = new List<float>();
     }
