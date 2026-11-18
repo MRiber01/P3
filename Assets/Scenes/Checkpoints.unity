@@ -1306,7 +1306,7 @@ MonoBehaviour:
   checkPointPrefab: {fileID: 4808693121680190348, guid: 37d3d2ab31ad02d4b8fba78be4106648, type: 3}
   standardLenght: 650
   standardCheckPointDistance: 200.9
-  amountOfCheckPoints: 5
+  amountOfCheckPoints: 6
   Ankle: {fileID: 5857815}
   Knee: {fileID: 371446213}
   Hip: {fileID: 1880815395}
