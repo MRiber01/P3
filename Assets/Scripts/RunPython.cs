@@ -53,7 +53,7 @@ public class RunPython
         }
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
-            python = ".venv/bin/python.exe";
+            python = ".venv/Scripts/python.exe";
             pathToPython = Path.GetFullPath(python);
         }
         
