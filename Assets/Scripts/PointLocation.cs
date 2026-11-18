@@ -25,15 +25,8 @@ public class PointLocation : MonoBehaviour
             Camera.main.transform.position = new Vector3(536, -363, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             Camera.main.transform.position = new Vector3(536, -363, 1169);
-        
-        koordinateArray = new List<float>();
-        if (koordinateArray.Count == 0)
-        {
-            for (int i = 0; i < 8; i++)
-            {
-                koordinateArray.Add(0);
-            }
-        }
+
+        koordinateArray = new List<float> { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f};
     }
     
     void Update()
@@ -53,7 +46,7 @@ public class PointLocation : MonoBehaviour
     
     void SetPos(float x, float y, GameObject Point)
     {
-        if (x == 0 || y == 0)
+        if (x == 0f || y == 0f)
             Point.SetActive(false);
         else
         {

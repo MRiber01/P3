@@ -9,12 +9,8 @@ using Debug = UnityEngine.Debug;
 
 public class RunPython
 {
-    public string pythonExecutable = "python";
-    //public List<PythonScript> scripts = new List<PythonScript>();
-    //public float startupDelay = 1f;
     public static bool stopOnExit = true;
-
-    //private readonly List<Process> processes = new List<Process>();
+    
     private static bool shuttingDown;
     private static Process process = new Process();
     
