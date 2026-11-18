@@ -3,6 +3,7 @@ using System.Collections;
 using System.IO;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
@@ -16,6 +17,9 @@ public class RunPython
     //private readonly List<Process> processes = new List<Process>();
     private static bool shuttingDown;
     private static Process process = new Process();
+    
+    public static string python;
+    public static string pathToPython;
 
     public static void LaunchPythonScript()
     {
@@ -42,8 +46,16 @@ public class RunPython
             return;
         }
         
-        string python = ".venv/bin/python";
-        string pathToPython = Path.GetFullPath(python);
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+        {
+            python = ".venv/bin/python";
+            pathToPython = Path.GetFullPath(python);
+        }
+        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        {
+            python = ".venv/bin/python.exe";
+            pathToPython = Path.GetFullPath(python);
+        }
         
         try
         {
