@@ -19,7 +19,10 @@ public class RunPython
 
     public static void LaunchPythonScript()
     {
-        PythonScript script = new PythonScript("Main.py", "/Users/emmahyldager/MED3 P3 Repo/P3_Repo/Pythons Scripts/Main.py", "", true);
+        string pythonMainFile = "Pythons Scripts/Main.py";
+        string pathToFile = Path.GetFullPath(pythonMainFile);
+        
+        PythonScript script = new PythonScript("Main.py", pathToFile, "", true);
         Launch(script);
     }
 
@@ -38,12 +41,15 @@ public class RunPython
             UnityEngine.Debug.LogError($"Python script not found: {path}");
             return;
         }
-
+        
+        string python = ".venv/bin/python";
+        string pathToPython = Path.GetFullPath(python);
+        
         try
         {
             var info = new ProcessStartInfo
             {
-                FileName = "/Users/emmahyldager/MED3 P3 Repo/P3_Repo/.venv/bin/python",
+                FileName = pathToPython,
                 Arguments = $"\"{path}\" {script.arguments}",
                 WorkingDirectory = Path.GetDirectoryName(path),
                 UseShellExecute = false,
@@ -108,7 +114,7 @@ public class RunPython
     /*
     public static void checkComputer()
     {
-        string pythonMainFile = "Main.py";
+        string pythonMainFile = "Python scripts/Main.py";
         string pathToFile = Path.GetFullPath(pythonMainFile);
 
         try
