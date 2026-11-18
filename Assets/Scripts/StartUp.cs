@@ -21,7 +21,8 @@ public class StartUp : MonoBehaviour
     
     private void OnDestroy()
     {
-        //if (Server.ClientConnected == true) RunPython.KillProcess();
+        if (Server.ClientConnected == true) 
+            RunPython.KillProcess();
         
         server.Stop();
         server = null;

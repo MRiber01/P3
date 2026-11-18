@@ -34,6 +34,7 @@ public class PointLocation : MonoBehaviour
         if (Server.ClientConnected == true)
             koordinateArray = Server.listOfXY;
             
+        print(koordinateArray);
         SetPos(koordinateArray[0], koordinateArray[1], Ankle);
         SetPos(koordinateArray[2], koordinateArray[3], Knee);
         SetPos(koordinateArray[4], koordinateArray[5], Hip);
@@ -46,7 +47,7 @@ public class PointLocation : MonoBehaviour
     
     void SetPos(float x, float y, GameObject Point)
     {
-        if (x == 0f || y == 0f)
+        if (x == 0f || y == 0f && Point.activeSelf)
             Point.SetActive(false);
         else
         {
