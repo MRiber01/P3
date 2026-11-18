@@ -23,9 +23,9 @@ public class PointLocation : MonoBehaviour
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             exerciseCamera.transform.position = new Vector3(867, -490, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            exerciseCamera.transform.position = new Vector3(536, -363, 1169);
+            exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            exerciseCamera.transform.position = new Vector3(536, -363, 1169);
+            exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
         
         koordinateArray = new List<float>();
     }
