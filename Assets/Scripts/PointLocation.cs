@@ -33,8 +33,15 @@ public class PointLocation : MonoBehaviour
     {
         if (Server.ClientConnected == true)
             koordinateArray = Server.listOfXY;
-            
-        print(koordinateArray);
+
+        for (int i = 0; i < koordinateArray.Count; i++)
+        {
+            if (koordinateArray[i] == float.NaN)
+            {
+                print("Not a number - error");
+            }
+        }
+        
         SetPos(koordinateArray[0], koordinateArray[1], Ankle);
         SetPos(koordinateArray[2], koordinateArray[3], Knee);
         SetPos(koordinateArray[4], koordinateArray[5], Hip);
