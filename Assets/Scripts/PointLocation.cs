@@ -23,7 +23,7 @@ public class PointLocation : MonoBehaviour
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             exerciseCamera.transform.position = new Vector3(867, -490, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
+            exerciseCamera.transform.position = new Vector3(1280, -750, 1200);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
         
@@ -87,12 +87,9 @@ public class PointLocation : MonoBehaviour
 
     float scalePointPlacement(float point)
     {
-        float scale = 7;
-        float newPoint = point;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-        {
-            newPoint = point * scale;
-        }
+        float scale = 10;
+        float newPoint = point; 
+        newPoint = point * scale;
         
         return newPoint;
     }
