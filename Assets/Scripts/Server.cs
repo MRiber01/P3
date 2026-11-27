@@ -63,7 +63,7 @@ public class Server
             while ((bytesRead = stream.Read(buffer, 0, buffer.Length)) > 0) 
             { 
                 string message = Encoding.UTF8.GetString(buffer, 0, bytesRead); 
-                Debug.Log("Message Received " + message);
+                //Debug.Log("Message Received " + message);
                 
                 if (message == "whisper: Go To Sleep")
                 {
@@ -77,6 +77,13 @@ public class Server
                 
                 byte[] response = Encoding.UTF8.GetBytes("Echo: " + message); 
                 stream.Write(response, 0, response.Length);
+                
+                if (StartUp.nextSceneMessage == "New scene")
+                {
+                    string newMessage = StartUp.nextSceneMessage;
+                    byte[] newResponse = Encoding.UTF8.GetBytes("Echo: " + newMessage); 
+                    stream.Write(newResponse, 0, newResponse.Length);
+                }
             }
         }
         catch (Exception e) 

@@ -1,11 +1,14 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class StartUp : MonoBehaviour
 {
     public static Server server;
+    public static string nextSceneMessage = "";
+    
     void Start()
     {
         server = new Server();
@@ -14,7 +17,16 @@ public class StartUp : MonoBehaviour
         if (Server.ClientConnected == false)
             RunPython.LaunchPythonScript();
     }
-    
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            nextSceneMessage = "New scene";
+            print(nextSceneMessage);
+        }
+    }
+
     private void OnApplicationQuit()
     {
         //if (Server.ClientConnected == true) RunPython.StopProcesses();
