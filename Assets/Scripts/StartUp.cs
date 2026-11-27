@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 public class StartUp : MonoBehaviour
 {
-    public static Server server;
+    private Server server;
     public static string nextSceneMessage = "";
     
     void Start()
@@ -24,7 +24,6 @@ public class StartUp : MonoBehaviour
         {
             nextSceneMessage = "New scene";
             print(nextSceneMessage);
-            
             StartCoroutine(NextScene());
         }
     }
@@ -34,7 +33,7 @@ public class StartUp : MonoBehaviour
         //if (Server.ClientConnected == true) RunPython.StopProcesses();
     }
     
-    public static void OnDestroy()
+    public void OnDestroy()
     {
         if (Server.ClientConnected == true) 
             RunPython.KillProcess();
@@ -45,8 +44,7 @@ public class StartUp : MonoBehaviour
 
     private IEnumerator NextScene()
     {
-        yield return new WaitUntil(() => server == null);
-        print("done");
+        yield return new WaitUntil(() => Server.ClientConnected == false);
         SceneManager.LoadScene("AfterSession");
     }
 }
