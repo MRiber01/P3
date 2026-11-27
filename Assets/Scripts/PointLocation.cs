@@ -30,7 +30,7 @@ public class PointLocation : MonoBehaviour
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
         */
-        koordinateArray = new List<float>();
+        koordinateArray = new List<float>{0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f};
     }
     
     void Update()
