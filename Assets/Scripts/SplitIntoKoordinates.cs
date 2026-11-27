@@ -33,7 +33,6 @@ public class SplitIntoKoordinates
             }
         }
         
-        Debug.Log(pointsXY);
         return pointsXY;
     }
 

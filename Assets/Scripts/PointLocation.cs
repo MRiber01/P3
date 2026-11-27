@@ -32,7 +32,7 @@ public class PointLocation : MonoBehaviour
     
     void Update()
     {
-        if (Server.ClientConnected == true)
+        if (Server.ClientConnected == true && Server.listOfXY != null)
         {
             koordinateArray = Server.listOfXY;
         }
