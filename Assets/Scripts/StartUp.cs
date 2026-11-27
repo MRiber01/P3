@@ -24,6 +24,8 @@ public class StartUp : MonoBehaviour
         {
             nextSceneMessage = "New scene";
             print(nextSceneMessage);
+            
+            StartCoroutine(NextScene());
         }
     }
 
@@ -39,5 +41,11 @@ public class StartUp : MonoBehaviour
         
         server.Stop();
         server = null;
+    }
+
+    private IEnumerator NextScene()
+    {
+        yield return new WaitUntil(() => server == null);
+        SceneManager.LoadScene("AfterSession");
     }
 }
