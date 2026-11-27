@@ -68,6 +68,7 @@ public class Server
                 if (message == "whisper: Go To Sleep")
                 {
                     DisconnectClient(stream, client);
+                    StartUp.OnDestroy();
                     break;
                 }
                 

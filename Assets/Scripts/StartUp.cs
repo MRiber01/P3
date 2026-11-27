@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class StartUp : MonoBehaviour
 {
-    private Server server;
+    public static Server server;
     void Start()
     {
         server = new Server();
@@ -14,13 +14,13 @@ public class StartUp : MonoBehaviour
         if (Server.ClientConnected == false)
             RunPython.LaunchPythonScript();
     }
-
+    
     private void OnApplicationQuit()
     {
         //if (Server.ClientConnected == true) RunPython.StopProcesses();
     }
     
-    private void OnDestroy()
+    public static void OnDestroy()
     {
         if (Server.ClientConnected == true) 
             RunPython.KillProcess();
