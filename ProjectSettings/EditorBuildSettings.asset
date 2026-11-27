@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Active_Exercise.unity
     guid: 7d573e65633685b4da55dd87e51ef879
+  - enabled: 1
+    path: Assets/Scenes/AfterSession.unity
+    guid: 9bb631e6652534881a6b6ed4bc5129a0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
