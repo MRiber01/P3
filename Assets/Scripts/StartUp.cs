@@ -46,6 +46,7 @@ public class StartUp : MonoBehaviour
     private IEnumerator NextScene()
     {
         yield return new WaitUntil(() => server == null);
+        print("done");
         SceneManager.LoadScene("AfterSession");
     }
 }
