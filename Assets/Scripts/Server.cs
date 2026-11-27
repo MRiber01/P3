@@ -86,6 +86,7 @@ public class Server
 
     private void DisconnectClient(NetworkStream stream, TcpClient client)
     {
+        RunPython.KillProcess();
         stream.Close(); 
         client.Close(); 
         clients.Remove(client);

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PointLocation : MonoBehaviour
@@ -26,7 +27,7 @@ public class PointLocation : MonoBehaviour
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             Camera.main.transform.position = new Vector3(536, -363, 1169);
 
-        koordinateArray = new List<float> { 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f };
+        koordinateArray = new List<float> {0f,0f,0f,0f,0f,0f,0f,0f};
     }
     
     void Update()
@@ -34,15 +35,6 @@ public class PointLocation : MonoBehaviour
         if (Server.ClientConnected == true)
         {
             koordinateArray = Server.listOfXY;
-        }
-
-        if (koordinateArray.Count != 8)
-        {
-            for (int i = 0; i < 8; i++)
-            {
-                print(koordinateArray[i]);
-                koordinateArray[i] = 0f;
-            }
         }
         
         SetPos(koordinateArray[0], koordinateArray[1], Ankle);
@@ -57,7 +49,7 @@ public class PointLocation : MonoBehaviour
     
     void SetPos(float x, float y, GameObject Point)
     {
-        if (x == 0f || y == 0f && Point.activeSelf)
+        if (x == 0f || y == 0f || x.ToString() == "None" || y.ToString() == "None" && Point.activeSelf)
             Point.SetActive(false);
         else
         {
