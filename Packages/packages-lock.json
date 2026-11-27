@@ -184,6 +184,15 @@
       },
       "url": "https://packages.unity.com"
     },
+    "io.github.darknesstyranno.spriteless-ui": {
+      "version": "https://github.com/DarknessTyranno/SpriteLess-UI.git?path=/Packages/io.github.darknesstyranno.spriteless-ui",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.ugui": "1.0.0"
+      },
+      "hash": "9184dd412f55042cb4ae52066100896462ff99a9"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

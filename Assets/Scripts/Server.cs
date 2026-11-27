@@ -89,7 +89,7 @@ public class Server
         RunPython.KillProcess();
         stream.Close(); 
         client.Close(); 
-        clients.Remove(client);
+        clients.Remove(client); 
         Debug.Log("Client Disconnected");
         ClientConnected = false;
     }

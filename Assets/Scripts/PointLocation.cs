@@ -7,6 +7,7 @@ using UnityEngine;
 
 public class PointLocation : MonoBehaviour
 {
+    public Camera exerciseCamera;
     public GameObject Ankle;
     public GameObject Knee;
     public GameObject Hip;
@@ -86,8 +87,7 @@ public class PointLocation : MonoBehaviour
         float newPoint = point;
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
         {
-            newPoint = point + 1;
-            newPoint *= scale;
+            newPoint = point * scale;
         }
         
         return newPoint;
