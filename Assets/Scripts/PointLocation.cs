@@ -21,14 +21,16 @@ public class PointLocation : MonoBehaviour
     
     void Start()
     {
+        exerciseCamera.transform.position = new Vector3(1280, -720, 1200);
+        /*
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             Camera.main.transform.position = new Vector3(867, -490, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            Camera.main.transform.position = new Vector3(536, -363, 1169);
+            exerciseCamera.transform.position = new Vector3(1280, -720, 120);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            Camera.main.transform.position = new Vector3(536, -363, 1169);
-
-        koordinateArray = new List<float> {0f,0f,0f,0f,0f,0f,0f,0f};
+            exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
+        */
+        koordinateArray = new List<float>();
     }
     
     void Update()
@@ -83,12 +85,9 @@ public class PointLocation : MonoBehaviour
 
     float scalePointPlacement(float point)
     {
-        float scale = 7;
-        float newPoint = point;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-        {
-            newPoint = point * scale;
-        }
+        float scale = 10;
+        float newPoint = point; 
+        newPoint = point * scale;
         
         return newPoint;
     }
