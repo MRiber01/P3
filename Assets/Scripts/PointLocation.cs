@@ -20,13 +20,15 @@ public class PointLocation : MonoBehaviour
     
     void Start()
     {
+        exerciseCamera.transform.position = new Vector3(1280, -720, 1200);
+        /*
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             exerciseCamera.transform.position = new Vector3(867, -490, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            exerciseCamera.transform.position = new Vector3(1280, -750, 1200);
+            exerciseCamera.transform.position = new Vector3(1280, -720, 120);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
-        
+        */
         koordinateArray = new List<float>();
     }
     
