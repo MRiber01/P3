@@ -1,43 +1,15 @@
 import cv2
-import os
 
-from Find_Colours import find_body_part
+from ReferenceColour import find_ref_body_part
 from Find_Angles import find_angles
 from BodyParts import BodyPart
 
-video = cv2.VideoCapture("Assets/Material/ReferenceVideo.mp4")
-#le frames in the video
-frames = video.get(cv2.CAP_PROP_FRAME_COUNT)
-fps = video.get(cv2.CAP_PROP_FPS)
-
-print(f"Frames: {frames}")
-print(f"FPS:{fps}")
-
-key_frames = []
-
-#def find_key_frames():
-#    save_path = os.path.join(
-#            "Assets",
-#            "Material",
-#            "ReferenceFramesVideo"
-#        )
-#    images = []
-#    for frame_number in key_frames:
-#        filename = os.path.join(
-#            save_path,
-#            f"frame{frame_number}.jpg"
-#        )
-#        image = cv2.imread(filename)
-
-#        if image is not None:
-#            images.append(filename)
-#    return images
-
+#folder for storing frames 
 #def frame_folder():
 #    save_path = os.path.join(
 #        "Assets",
 #        "Material",
-#        "ReferenceFramesVideo"
+#        "FrameReferenceVideo"
 #    )
 
 #    if not os.path.exists(save_path):
@@ -45,45 +17,35 @@ key_frames = []
 
 #    return save_path
 
-#def save_frames(video):
-#    save_path = frame_folder()
+def analyse_refvid():
 
-#    currentframe = 0 
+    video = cv2.VideoCapture("Assets/Material/ReferenceVideo.mp4")
 
-#    while True:
-#        ret, frame = video.read()
+    #fps = video.get(cv2.CAP_PROP_FPS)
+    #save_path = frame_folder()
+    frame_number = 0
+    reference_data = {}
 
-#        if not ret:
-#            break
+    body_parts = [
+        BodyPart.Ankle,
+        BodyPart.Knee,
+        BodyPart.Hip,
+        BodyPart.Shoulder
+    ]
 
-#        filename = os.path.join(
-#            save_path,
-#            f"frame{currentframe}.jpg"
-#        )
-
-#        cv2.imwrite(filename, frame)
-
-#        currentframe +=1
-
-#    print(f"{currentframe} frames saved")
-
-def analyse_refvid(video):
+    #goes through all frames 
     while True:
         ret, frame = video.read()
 
         if not ret:
             break
+
         points = [None, None, None, None]
 
-        body_parts = [
-            BodyPart.Ankle,
-            BodyPart.Knee,
-            BodyPart.Hip,
-            BodyPart.Shoulder
-        ]
-
+        #find body parts in the used frame 
         for body_part in body_parts:
-            bounding_box = find_body_part(frame, body_part.name)
+
+            bounding_box = find_ref_body_part(frame, body_part.name)
 
             if bounding_box is not None:
 
@@ -92,38 +54,21 @@ def analyse_refvid(video):
                 center_x = x+w//2
                 center_y = y+h//2
 
+                #save koordinater in the right position
                 points[body_part.value] = (center_x, center_y)
 
-                cv2.circle(
-                    frame,(center_x, center_y),
-                    8,(255,0,255),-1
-                )
+        #find angles when bodyparts are found 
+        if all(point is not None for point in points):
 
-                cv2.putText(
-                    frame, body_part.name,
-                    (center_x+10, center_y),
-                    cv2.FONT_HERSHEY_SIMPLEX,0.5,
-                    (255,0,255),2
-                )
+            knee_angle, hip_angle = find_angles(points)
 
-                cv2.rectangle(frame,( x,y), (x+w, y+h), (0,255,0), 2)
+            reference_data[frame_number] ={
+                "coordinates": points,
+                "knee_angle": knee_angle,
+                "hip_angle": hip_angle
+            }
 
-            if not None in points: 
-                knee_angle, hip_angle = find_angles(points)
-                
-                print("KneeAngle:", round(knee_angle,2))
-                print("HipAngle:", round(hip_angle,2))
+        frame_number += 1
+    video.release()
+    return reference_data
 
-        cv2.imshow("Video", frame)
-
-        if cv2.waitKey(1) & 0xFF == ord('q'):
-            break
-
-#frame_folder()
-#save_frames(video)
-
-#video = cv2.VideoCapture("Assets/Material/ReferenceVideo.mp4")
-
-analyse_refvid(video)
-video.release()
-cv2.destroyAllWindows()
