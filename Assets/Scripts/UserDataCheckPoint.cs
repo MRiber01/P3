@@ -52,4 +52,9 @@ public class UserDataCheckPoint
         Debug.Log(angleType + " angle: " + angle);
         return angle;
     }
+
+    public void FindTime()
+    {
+        
+    }
 }

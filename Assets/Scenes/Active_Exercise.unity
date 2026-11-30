@@ -2116,6 +2116,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f34e09087699d441e82e5ae5b9f1ad49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataLists
+  kneeReferenceData:
+  - 0
+  hipReferenceData:
+  - 0
+  timeReferenceData:
+  - 0
 --- !u!1 &1369738721
 GameObject:
   m_ObjectHideFlags: 0
@@ -2129,6 +2135,7 @@ GameObject:
   - component: {fileID: 1369738722}
   - component: {fileID: 1369738726}
   - component: {fileID: 1369738725}
+  - component: {fileID: 1369738727}
   m_Layer: 0
   m_Name: Ankle
   m_TagString: Ankle
@@ -2256,6 +2263,18 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1369738727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1369738721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 881969f5e7fbe4030a3e48d5c1ad8e34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResetCP
 --- !u!1 &1459199840
 GameObject:
   m_ObjectHideFlags: 0

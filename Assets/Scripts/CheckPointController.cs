@@ -12,7 +12,7 @@ public class CheckPointController : MonoBehaviour
     public GameObject Hip;
     public GameObject Shoulder;
     
-    private GameObject[] checkPoints;
+    public static GameObject[] checkPoints;
     
     void CreateCheckPoints()
     {
@@ -37,6 +37,10 @@ public class CheckPointController : MonoBehaviour
             nextCheckPoint.x += checkPointDistance;
             checkPoints[i] = Instantiate(checkPointPrefab, nextCheckPoint, Quaternion.identity);
         }
+        
+        checkPoints[1].tag = "StartLoc";
+        checkPoints[0].tag = "MaxFlex";
+        checkPoints[5].tag = "MaxExtend";
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created

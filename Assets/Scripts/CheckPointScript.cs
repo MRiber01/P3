@@ -5,8 +5,7 @@ public class CheckPointScript : MonoBehaviour
 {
     private UserDataCheckPoint userData;
     private DataLists lists;
-    public static string findAngleMessage = "";
-    private bool CP_Checked = false;
+    public static bool CP_Checked = false;
     
     float hipAngle;
     float kneeAngle;
@@ -15,7 +14,7 @@ public class CheckPointScript : MonoBehaviour
     {
         if (other.CompareTag("Ankle") && CP_Checked == false)
         {
-            Debug.Log(other.gameObject.name);
+            //Debug.Log(other.gameObject.name);
             GetComponent<Renderer>().material.color = Color.green;
             
             CP_Checked = true;
@@ -25,10 +24,9 @@ public class CheckPointScript : MonoBehaviour
             DataLists.AddToList(userData.FindAngle("knee"), "knee");
         }
     }
-
-    private void OnTriggerExit(Collider other)
-    {
-        findAngleMessage = "";
-    }
     
+    public static void SetUnchecked()
+    {
+        CP_Checked = false;
+    }
 }

@@ -30,16 +30,26 @@ public class StartUp : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        //if (Server.ClientConnected == true) RunPython.StopProcesses();
+        if (Server.ClientConnected == true)
+            RunPython.StopProcesses();
+
+        if (server != null)
+        {
+            server.Stop();
+            server = null;
+        }
     }
     
     public void OnDestroy()
     {
         if (Server.ClientConnected == true) 
             RunPython.KillProcess();
-        
-        server.Stop();
-        server = null;
+
+        if (server != null)
+        {
+            server.Stop();
+            server = null;
+        }
     }
 
     private IEnumerator NextScene()

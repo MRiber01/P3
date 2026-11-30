@@ -9,6 +9,9 @@ TagManager:
   - Hip
   - Shoulder
   - DataLists
+  - StartLoc
+  - MaxExtend
+  - MaxFlex
   layers:
   - Default
   - TransparentFX
