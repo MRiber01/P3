@@ -15,15 +15,15 @@ public class DataLists : MonoBehaviour
 
     public void AddToList(float data, string thing)
     {
-        if (thing == "knee")
+        if (thing == "knee" && data != 0)
         {
             kneeUserData.Add(data);
         }
-        else if (thing == "hip")
+        else if (thing == "hip" && data != 0)
         {
             hipUserData.Add(data);
         }
-        else if (thing == "time")
+        else if (thing == "time" && data != 0)
         {
             timeUserData.Add(data);
         }

@@ -4,6 +4,7 @@ using UnityEngine;
 public class CheckPointScript : MonoBehaviour
 {
     private UserDataCheckPoint userData;
+    private DataLists lists;
     public static string findAngleMessage = "";
     private bool CP_Checked = false;
     
@@ -19,8 +20,10 @@ public class CheckPointScript : MonoBehaviour
             
             CP_Checked = true;
             userData = new UserDataCheckPoint();
-            hipAngle = userData.FindAngle("hip");
-            kneeAngle = userData.FindAngle("knee");
+            lists = new DataLists();
+            
+            lists.AddToList(userData.FindAngle("hip"), "hip");
+            lists.AddToList(userData.FindAngle("knee"), "knee");
         }
     }
 
