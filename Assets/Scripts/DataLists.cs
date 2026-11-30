@@ -5,57 +5,34 @@ using UnityEngine;
 public class DataLists : MonoBehaviour
 {
     public List<float> kneeUserData;
-    public List<float> kneeReferenceData;
-    
     public List<float> hipUserData;
-    public List<float> hipReferenceData;
-    
     public List<float> timeUserData;
-    public List<float> timeReferenceData;
+    
+    //Inset ref data in the squirly brackets :)
+    public List<float> kneeReferenceData = new List<float> {0f};
+    public List<float> hipReferenceData = new List<float> {0f};
+    public List<float> timeReferenceData = new List<float> {0f};
 
-    public void AddToList(float data, string entity, string thing)
+    public void AddToList(float data, string thing)
     {
-        switch (entity)
+        if (thing == "knee")
         {
-            case "user":
-                if (thing == "knee")
-                {
-                    kneeUserData.Add(data);
-                }
-                else if (thing == "hip")
-                {
-                    hipUserData.Add(data);
-                }
-                else if (thing == "time")
-                {
-                    timeUserData.Add(data);
-                }
-                break;
-            
-            case "ref":
-                if (thing == "knee")
-                {
-                    kneeReferenceData.Add(data);
-                }
-                else if (thing == "hip")
-                {
-                    hipReferenceData.Add(data);
-                }
-                else if (thing == "time")
-                {
-                    timeReferenceData.Add(data);
-                }
-                break;
+            kneeUserData.Add(data);
+        }
+        else if (thing == "hip")
+        {
+            hipUserData.Add(data);
+        }
+        else if (thing == "time")
+        {
+            timeUserData.Add(data);
         }
     }
 
-    private void ResetLists()
+    public void ResetLists()
     {
         kneeUserData.Clear();
-        kneeReferenceData.Clear();
         hipUserData.Clear();
-        hipReferenceData.Clear();
         timeUserData.Clear();
-        timeReferenceData.Clear();
     }
 }
