@@ -11,9 +11,9 @@ area_size = 10
 kernel = np.ones((5, 5), np.uint8)
 
 #Initial thresholds for finding colors:
-#Pink color (Ankle):
-pink_lower = np.array([70, 100, 0], np.uint8)
-pink_upper = np.array([90, 255, 255], np.uint8)
+#Green color (Ankle):
+green_lower = np.array([40, 0 , 0], np.uint8)
+green_upper = np.array([90, 255, 255], np.uint8)
 #Red color (Hip)
 red_lower1 = np.array([0, 120, 100], np.uint8)
 red_upper1 = np.array([15, 255, 255], np.uint8)
@@ -23,7 +23,7 @@ red_upper2 = np.array([180, 255, 255], np.uint8)
 yellow_lower = np.array([15, 100, 100], np.uint8)
 yellow_upper = np.array([30, 255, 255], np.uint8)
 #Blue color (Shoulder)
-blue_lower = np.array([90, 100, 120], np.uint8)
+blue_lower = np.array([90, 0, 120], np.uint8)
 blue_upper = np.array([110, 255, 255], np.uint8)
 
 def find_body_part(img, body_part):
@@ -31,7 +31,7 @@ def find_body_part(img, body_part):
 
     match body_part:
         case BodyPart.Ankle.name:
-            color_mask = cv2.inRange(img, pink_lower, pink_upper)
+            color_mask = cv2.inRange(img, green_lower, green_upper)
         case BodyPart.Knee.name:
             color_mask = cv2.inRange(img, yellow_lower, yellow_upper)
         case BodyPart.Hip.name:
