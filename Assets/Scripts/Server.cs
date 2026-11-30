@@ -83,6 +83,12 @@ public class Server
                     byte[] newResponse = Encoding.UTF8.GetBytes("Echo: " + newMessage); 
                     stream.Write(newResponse, 0, newResponse.Length);
                 }
+                if (CheckPointScript.findAngleMessage == "Find angle")
+                {
+                    string newMessage = "Angle";
+                    byte[] newResponse = Encoding.UTF8.GetBytes(newMessage + ":"); 
+                    stream.Write(newResponse, 0, newResponse.Length);
+                }
             }
         }
         catch (Exception e) 

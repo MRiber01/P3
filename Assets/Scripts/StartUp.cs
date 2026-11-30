@@ -40,11 +40,14 @@ public class StartUp : MonoBehaviour
         
         server.Stop();
         server = null;
+        
+        StopAllCoroutines();
     }
 
     private IEnumerator NextScene()
     {
         yield return new WaitUntil(() => Server.ClientConnected == false);
         SceneManager.LoadScene("AfterSession");
+        StopCoroutine(NextScene());
     }
 }

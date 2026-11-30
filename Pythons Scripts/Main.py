@@ -32,13 +32,18 @@ def start():
         print("Ankle Location: ", str(location_points[BodyPart.Ankle.value]) +
               " Hip Location: ", str(location_points[BodyPart.Hip.value]) +
               " Knee Location: ", str(location_points[BodyPart.Knee.value]) +
-              " Shoulder ", str(location_points[BodyPart.Shoulder.value]))
+              " Shoulder Location", str(location_points[BodyPart.Shoulder.value]))
 
         knee_angle, hip_angle = find_angles(location_points)
         print("Knee Angle: ", knee_angle)
         print("Hip Angle: ", hip_angle)
 
         Client.send_data(client, location_points)
+
+        if Client.send_data(client, location_points).decode() == "Find angle:":
+            Client.send_data(client, hip_angle)
+            Client.send_data(client, knee_angle)
+            break
 
         cv2.imshow("frame", frame)
 

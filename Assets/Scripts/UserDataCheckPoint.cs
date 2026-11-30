@@ -1,9 +1,16 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class UserDataCheckPoint
 {
-    public float GetData(string clientAngle)
+    string clientAngle;
+    public void GetUserData (string clientAngle)
+    {
+        this.clientAngle = clientAngle;
+    }
+    
+    private static string[] SplitData (string clientAngle)
     {
         // The characters which are used for splitting the string
         string[] splitters = {"(", ")", "[", "]", "[(", ")]", " ", ","};
@@ -13,10 +20,20 @@ public class UserDataCheckPoint
 
         // Splitting the string
         string[] angleString = clientAngle.Split(splitters, subStrings, StringSplitOptions.RemoveEmptyEntries);
-        float angle = float.Parse(angleString[0]);
         
-        return angle;
+        return angleString;
     }
 
-    
+    public void AddToList()
+    {
+        List<string> dataList = new List<string>();
+        SplitData(clientAngle);
+        
+        if (dataList[0] == "kneeAngle:")
+        {
+            Debug.Log("KNEE YAY" + dataList[1]);
+        }
+        else if (dataList[0] == "hipAngle:")
+            Debug.Log("HIP YES" + dataList[1]);
+    }
 }
