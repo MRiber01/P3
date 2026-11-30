@@ -8,11 +8,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f5327cc5-2708-494d-b8a8-570264cf0526" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UserDataCheckPoint.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/UserDataCheckPoint.cs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/RunPython.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/RunPython.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pythons Scripts/Client.py" beforeDir="false" afterPath="$PROJECT_DIR$/Pythons Scripts/Client.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Pythons Scripts/Main.py" beforeDir="false" afterPath="$PROJECT_DIR$/Pythons Scripts/Main.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,8 +32,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/RunPython.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Server.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/SplitIntoKoordinates.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Users/emmahyldager/MED3 P3 Repo/P3_Repo/Assets/Scripts/PointLocation.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/emmahyldager/MED3 P3 Repo/P3_Repo/Assets/Scripts/Server.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/UserDataCheckPoint.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
@@ -57,7 +55,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "changeScene",
+    "git-widget-placeholder": "UserDataFromCheckPoints",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -114,6 +112,7 @@
       <workItem from="1794997381591" duration="398000" />
       <workItem from="1795008373971" duration="489000" />
       <workItem from="1795035700724" duration="2191000" />
+      <workItem from="1796029899461" duration="807000" />
     </task>
     <servers />
   </component>
