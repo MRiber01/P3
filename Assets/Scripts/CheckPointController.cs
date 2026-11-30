@@ -5,7 +5,7 @@ public class CheckPointController : MonoBehaviour
     [SerializeField] GameObject checkPointPrefab;
     [SerializeField] private float standardLenght = 650;
     [SerializeField] private float standardCheckPointDistance = 10;
-    [SerializeField] private int amountOfCheckPoints = 6;
+    [SerializeField] private int amountOfCheckPoints = 5;
     
     public GameObject Ankle;
     public GameObject Knee;

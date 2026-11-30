@@ -564,7 +564,7 @@ GameObject:
   - component: {fileID: 271055534}
   - component: {fileID: 271055533}
   m_Layer: 5
-  m_Name: Image
+  m_Name: BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -654,14 +654,15 @@ RectTransform:
   m_GameObject: {fileID: 295025358}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.97076017, y: 0.97076017, z: 0.97076017}
+  m_LocalScale: {x: 1.7529987, y: 1.7529987, z: 1.7529987}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 369423985}
+  m_Children:
+  - {fileID: 369423985}
+  m_Father: {fileID: 343991142}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.004211426, y: -0.050827026}
+  m_AnchoredPosition: {x: -365.01306, y: 79}
   m_SizeDelta: {x: 574.82, y: 323.34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &295025360
@@ -677,7 +678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SpriteLessUI.Runtime::SpriteLessUI.SpriteLessImage
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -743,7 +744,7 @@ GameObject:
   - component: {fileID: 300218501}
   - component: {fileID: 300218500}
   m_Layer: 5
-  m_Name: Image
+  m_Name: ProgressBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -931,7 +932,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 271055532}
-  - {fileID: 369423985}
+  - {fileID: 295025359}
   - {fileID: 87502386}
   - {fileID: 1158137927}
   - {fileID: 300218499}
@@ -968,17 +969,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 369423984}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.8058, y: 1.8058, z: 1.8058}
+  m_LocalScale: {x: 1.0301204, y: 1.0301204, z: 1.0301204}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 295025359}
-  m_Father: {fileID: 343991142}
+  m_Children: []
+  m_Father: {fileID: 295025359}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -365.0055, y: 133.7041}
+  m_AnchoredPosition: {x: 0.0043029785, y: 0.052383423}
   m_SizeDelta: {x: 512, y: 288}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &369423987
@@ -1857,7 +1857,7 @@ GameObject:
   - component: {fileID: 1158137929}
   - component: {fileID: 1158137928}
   m_Layer: 5
-  m_Name: Feedback
+  m_Name: Feedback_Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
