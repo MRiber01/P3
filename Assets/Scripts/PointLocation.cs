@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PointLocation : MonoBehaviour
 {
+    public Camera exerciseCamera;
     public GameObject Ankle;
     public GameObject Knee;
     public GameObject Hip;
@@ -19,28 +21,25 @@ public class PointLocation : MonoBehaviour
     
     void Start()
     {
+        exerciseCamera.transform.position = new Vector3(1280, -720, 1200);
+        /*
         if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
             Camera.main.transform.position = new Vector3(867, -490, 1169);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            Camera.main.transform.position = new Vector3(1280, -782, 1169);
+            exerciseCamera.transform.position = new Vector3(1280, -720, 120);
         else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            Camera.main.transform.position = new Vector3(536, -363, 1169);
-        
-        koordinateArray = new List<float>();
+            exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
+        */
+        koordinateArray = new List<float>{0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f};
     }
     
     void Update()
     {
-        if (Server.ClientConnected == true)
-            koordinateArray = Server.listOfXY;
-        else if (koordinateArray.Count == 0)
+        if (Server.ClientConnected == true && Server.listOfXY != null)
         {
-            for (int i = 0; i < 8; i++)
-            {
-                koordinateArray.Add(0);
-            }
+            koordinateArray = Server.listOfXY;
         }
-            
+        
         SetPos(koordinateArray[0], koordinateArray[1], Ankle);
         SetPos(koordinateArray[2], koordinateArray[3], Knee);
         SetPos(koordinateArray[4], koordinateArray[5], Hip);
@@ -53,7 +52,7 @@ public class PointLocation : MonoBehaviour
     
     void SetPos(float x, float y, GameObject Point)
     {
-        if (x == 0 || y == 0)
+        if (x == 0f || y == 0f || x.ToString() == "None" || y.ToString() == "None" && Point.activeSelf)
             Point.SetActive(false);
         else
         {
@@ -86,12 +85,9 @@ public class PointLocation : MonoBehaviour
 
     float scalePointPlacement(float point)
     {
-        float scale = 7;
-        float newPoint = point;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-        {
-            newPoint = point * scale;
-        }
+        float scale = 10;
+        float newPoint = point; 
+        newPoint = point * scale;
         
         return newPoint;
     }

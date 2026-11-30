@@ -15,4 +15,6 @@ def send_data(client, data):
     client.send(str(data).encode())
     # receiving the data
     response = client.recv(4096)
-    print(response.decode())
+    print (response.decode())
+
+    return response

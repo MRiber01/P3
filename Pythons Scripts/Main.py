@@ -42,7 +42,7 @@ def start():
 
         cv2.imshow("frame", frame)
 
-        if cv2.waitKey(1) & 0xFF == ord('q'):
+        if cv2.waitKey(1) & 0xFF == ord('q') or Client.send_data(client, location_points).decode() == "Echo: New scene":
             Client.stop_client(client)
             break
 

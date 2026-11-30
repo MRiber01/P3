@@ -1,19 +1,50 @@
 using System;
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class StartUp : MonoBehaviour
 {
     private Server server;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public static string nextSceneMessage = "";
+    
     void Start()
     {
         server = new Server();
         server.Start(5000);
+        
+        if (Server.ClientConnected == false)
+            RunPython.LaunchPythonScript();
     }
 
-    private void OnDestroy()
+    private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            nextSceneMessage = "New scene";
+            print(nextSceneMessage);
+            StartCoroutine(NextScene());
+        }
+    }
+
+    private void OnApplicationQuit()
+    {
+        //if (Server.ClientConnected == true) RunPython.StopProcesses();
+    }
+    
+    public void OnDestroy()
+    {
+        if (Server.ClientConnected == true) 
+            RunPython.KillProcess();
+        
         server.Stop();
         server = null;
+    }
+
+    private IEnumerator NextScene()
+    {
+        yield return new WaitUntil(() => Server.ClientConnected == false);
+        SceneManager.LoadScene("AfterSession");
     }
 }
