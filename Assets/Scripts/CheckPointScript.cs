@@ -20,10 +20,9 @@ public class CheckPointScript : MonoBehaviour
             
             CP_Checked = true;
             userData = new UserDataCheckPoint();
-            lists = new DataLists();
             
-            lists.AddToList(userData.FindAngle("hip"), "hip");
-            lists.AddToList(userData.FindAngle("knee"), "knee");
+            DataLists.AddToList(userData.FindAngle("hip"), "hip");
+            DataLists.AddToList(userData.FindAngle("knee"), "knee");
         }
     }
 

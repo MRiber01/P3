@@ -3,17 +3,24 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class DataLists : MonoBehaviour
-{
-    public List<float> kneeUserData;
-    public List<float> hipUserData;
-    public List<float> timeUserData;
+{   
+    private static List<float> kneeUserData;
+    private static List<float> hipUserData;
+    private static List<float> timeUserData;
     
     //Inset ref data in the squirly brackets :)
     public List<float> kneeReferenceData = new List<float> {0f};
     public List<float> hipReferenceData = new List<float> {0f};
     public List<float> timeReferenceData = new List<float> {0f};
 
-    public void AddToList(float data, string thing)
+    private void Start()
+    {
+        kneeUserData = new List<float> ();
+        hipUserData = new List<float> ();
+        timeUserData = new List<float> ();
+    }
+
+    public static void AddToList(float data, string thing)
     {
         if (thing == "knee" && data != 0)
         {
