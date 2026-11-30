@@ -44,20 +44,9 @@ public class UserDataCheckPoint
         
         if (point1 != null && point2 != null && point3 != null)
         {
-            Vector3 vector = point3.transform.position - point2.transform.position;
-            angle = Vector3.Angle(vector, point1.transform.position);
-            
-            /*
-            switch (angleType)
-            {
-                case "hip":
-                    angle -= 180;
-                    break;
-                case "knee":
-                    angle -= 90;
-                    break;
-            }
-            */
+            Vector3 vector1 = point2.transform.position - point3.transform.position;
+            Vector3 vector2 = point2.transform.position - point1.transform.position;
+            angle = Vector3.Angle(vector1, vector2);
         }
         
         Debug.Log(angleType + " angle: " + angle);
