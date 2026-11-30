@@ -24,7 +24,7 @@ def send_ref_data():
     client = Client.start_client()
 
     #clear stored frames in unity for new ones 
-    Client. send_data(client, "REFERENCE_RESET")
+    Client. send_data(client, "reference_reset")
 
     #sedn koordinater of each frame 
     for frame in selected_frames:
@@ -33,5 +33,5 @@ def send_ref_data():
     Client.stop_client(client)
     client.close()
     print ("ref data sent")
-    
+
 send_ref_data()

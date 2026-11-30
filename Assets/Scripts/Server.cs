@@ -5,6 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
+using Unity.VisualScripting;
 
 public class Server
 {
@@ -14,7 +15,8 @@ public class Server
     
     public static List<float> listOfXY;
     public static bool ClientConnected = false;
-        
+    
+    public List<List<float>> referenceFrames = new List<List<float>>();
     public void Start(int port)
     { 
         IPAddress ipAddress = IPAddress.Parse("127.0.0.1"); 
@@ -64,9 +66,20 @@ public class Server
             { 
                 string message = Encoding.UTF8.GetString(buffer, 0, bytesRead); 
                 Debug.Log("Message Received " + message);
-                
-                SplitIntoKoordinates koorSplitter = new SplitIntoKoordinates();
-                listOfXY = koorSplitter.SplitString(message);
+
+                if (message == "reference_reset")
+                {
+                    referenceFrames.Clear();
+                }
+                else if (message.StartsWith("REFERENCE:"))
+                {
+                    string koordinates = message.Substring(10);
+                    SplitIntoKoordinates koorSplitter = new SplitIntoKoordinates();
+                    referenceFrames.Add(koorSplitter.SplitString(koordinates));
+                }
+                else                
+                {SplitIntoKoordinates koorSplitter = new SplitIntoKoordinates();
+                listOfXY = koorSplitter.SplitString(message);}
                 
                 if (message == "whisper: Go To Sleep")
                 {
