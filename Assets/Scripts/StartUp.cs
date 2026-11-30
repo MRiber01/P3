@@ -40,8 +40,6 @@ public class StartUp : MonoBehaviour
         
         server.Stop();
         server = null;
-        
-        StopAllCoroutines();
     }
 
     private IEnumerator NextScene()

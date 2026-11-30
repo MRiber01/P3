@@ -40,11 +40,6 @@ def start():
 
         Client.send_data(client, location_points)
 
-        if Client.send_data(client, location_points).decode() == "Find angle:":
-            Client.send_data(client, hip_angle)
-            Client.send_data(client, knee_angle)
-            break
-
         cv2.imshow("frame", frame)
 
         if cv2.waitKey(1) & 0xFF == ord('q') or Client.send_data(client, location_points).decode() == "Echo: New scene":
