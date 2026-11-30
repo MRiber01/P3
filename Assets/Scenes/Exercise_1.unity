@@ -641,7 +641,7 @@ GameObject:
   - component: {fileID: 373560750}
   - component: {fileID: 373560752}
   m_Layer: 5
-  m_Name: Image
+  m_Name: BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2395,7 +2395,7 @@ GameObject:
   - component: {fileID: 1799839429}
   - component: {fileID: 1799839428}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Exercise_Name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
