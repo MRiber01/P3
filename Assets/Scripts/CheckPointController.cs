@@ -40,7 +40,7 @@ public class CheckPointController : MonoBehaviour
         
         checkPoints[1].tag = "StartLoc";
         checkPoints[0].tag = "MaxFlex";
-        checkPoints[5].tag = "MaxExtend";
+        checkPoints[4].tag = "MaxExtend";
     }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
