@@ -17,6 +17,8 @@ public class UserDataCheckPoint
     static float point1Time;
     static float point2Time;
     public static float timeBetweenPoints = 0f;
+    
+    static float maxDist;
 
     private GameObject CheckActive(string pointType)
     {
@@ -145,5 +147,23 @@ public class UserDataCheckPoint
             point2BoolTime = true;
         }
         return point2Time;
+    }
+
+    public static float UpdateMaxDistance(float maxDistance, GameObject anklePoint)
+    {
+        if (maxDistance > maxDist && maxDistance <= maxDist + 100)
+        {
+            maxDist = maxDistance;
+            DataLists.SetMaxXPos(anklePoint.transform.position.x);
+        }
+        return maxDist;
+    }
+    
+    public static void SaveMaxDistance (float maxDistance, float currentDistance)
+    {
+        if (maxDistance > 150f && currentDistance < 0f)
+        {
+            DataLists.SetMaxDistance(maxDistance);
+        }
     }
 }

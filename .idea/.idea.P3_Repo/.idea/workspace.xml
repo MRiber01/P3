@@ -12,6 +12,7 @@
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/Active_Exercise.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Active_Exercise.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/CheckPointController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CheckPointController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/DataLists.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/DataLists.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/DistNTime.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/DistNTime.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/ResetCP.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ResetCP.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/UserDataCheckPoint.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/UserDataCheckPoint.cs" afterDir="false" />
     </list>

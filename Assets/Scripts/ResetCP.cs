@@ -66,12 +66,13 @@ public class ResetCP : MonoBehaviour
     private void Check(Collider collider, string tag, bool pointBool)
     {
         if (collider.CompareTag(tag) && collider.GetComponent<Renderer>().material.color == Color.grey)
-        {
             collider.GetComponent<Renderer>().material.color = Color.green;
-        }
         
         if (collider.CompareTag("MaxFlex") || collider.CompareTag("MaxExtend") && collider.GetComponent<Renderer>().material.color == Color.green)
             UnCheck(collider);
+
+        if (collider.CompareTag("StartLoc") && DataLists.maxDistance >= 100)
+            CheckPointController.scalePointDistance(DataLists.maxXPosition, DataLists.maxDistance, checkPoint1, checkPoint2, checkPoint3, checkPoint4, checkPoint5);
     }
     
     private void UnCheck(Collider collider)
@@ -82,15 +83,21 @@ public class ResetCP : MonoBehaviour
         checkPoint4.GetComponent<Renderer>().material.color = Color.grey;
         checkPoint5.GetComponent<Renderer>().material.color = Color.grey;
 
-        if (collider.CompareTag("MaxFlex"))
-            checkPoint1.GetComponent<Renderer>().material.color = Color.green;
-        else if (collider.CompareTag("MaxExtend"))
-            checkPoint5.GetComponent<Renderer>().material.color = Color.green;
-            
         MaxFlexFound = false;
         StartLocFound = false; 
         CP_point3Found = false; 
         CP_point4Found = false; 
         MaxExtendFound = false;
+        
+        if (collider.CompareTag("MaxFlex"))
+        {
+            checkPoint1.GetComponent<Renderer>().material.color = Color.green;
+            MaxFlexFound = true;
+        }
+        else if (collider.CompareTag("MaxExtend"))
+        {
+            checkPoint5.GetComponent<Renderer>().material.color = Color.green;
+            MaxExtendFound = true;
+        }
     }
 }

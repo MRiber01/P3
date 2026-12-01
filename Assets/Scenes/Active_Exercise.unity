@@ -1135,10 +1135,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47fd6dac685bea74bbb1416eb795015d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  checkPointPrefab: {fileID: 4808693121680190348, guid: 37d3d2ab31ad02d4b8fba78be4106648, type: 3}
+  checkPointPrefabAsset: {fileID: 4808693121680190348, guid: 37d3d2ab31ad02d4b8fba78be4106648, type: 3}
   standardLenght: 650
   standardCheckPointDistance: 250
-  amountOfCheckPoints: 5
   Ankle: {fileID: 1369738721}
   Knee: {fileID: 1666590406}
   Hip: {fileID: 819630998}

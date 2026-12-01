@@ -6,7 +6,7 @@ public class DistNTime : MonoBehaviour
     Vector3 pointLocation;
     Vector3 startPointLocation;
     private float lastX_distFromStart;
-    public static float X_distFromStart;
+    public static float X_distFromStart = 0f;
     public static bool increasing;
 
     private float time1;
@@ -18,10 +18,11 @@ public class DistNTime : MonoBehaviour
 
         if (ResetCP.checkPointsFound)
         {
+            float dist = UserDataCheckPoint.UpdateMaxDistance(X_distFromStart, gameObject);
+            UserDataCheckPoint.SaveMaxDistance(dist, X_distFromStart);
+            
             X_distFromStart = pointLocation.x - startPointLocation.x;
             startPointLocation = GameObject.FindGameObjectWithTag("StartLoc").transform.position;
-            
-            Debug.Log("dist: " + X_distFromStart);
             
             if (lastX_distFromStart < X_distFromStart)
                 increasing = true;
@@ -29,7 +30,6 @@ public class DistNTime : MonoBehaviour
                 increasing = false;
             
             lastX_distFromStart = X_distFromStart;
-            Debug.Log("last: " + lastX_distFromStart);
         }
         
         if (ResetCP.checkPointsFound)

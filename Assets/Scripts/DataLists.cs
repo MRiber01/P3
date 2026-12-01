@@ -14,6 +14,7 @@ public class DataLists : MonoBehaviour
     public List<float> timeReferenceData = new List<float> {0f};
 
     public static float maxDistance;
+    public static float maxXPosition;
     
     private void Start()
     {
@@ -43,5 +44,15 @@ public class DataLists : MonoBehaviour
         kneeUserData.Clear();
         hipUserData.Clear();
         timeUserData.Clear();
+    }
+    
+    public static void SetMaxDistance (float data)
+    {
+        maxDistance = data;
+    }
+    
+    public static void SetMaxXPos (float data)
+    {
+        maxXPosition = data;
     }
 }
