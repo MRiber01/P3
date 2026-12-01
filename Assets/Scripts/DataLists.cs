@@ -9,9 +9,9 @@ public class DataLists : MonoBehaviour
     public List<float> timeUserData;
     
     //Inset ref data in the squirly brackets :)
-    public List<float> kneeReferenceData = new List<float> {0f, 76.9f, 98.9f, 125f, 156f, 177.6f, 145.4f, 127.6f,102.4f};
-    public List<float> hipReferenceData = new List<float> {0f, 109.9f, 101.6f, 102.6f, 113.5f, 123f, 109.3f, 105.7f, 100.6f};
-    public List<float> timeReferenceData = new List<float> {0f, 2.64f, 1f, 0.46f, 0.49f, 1.12f, 0.93f, 0.12f, 0.54f};
+    public List<float> kneeReferenceData = new List<float> {76.3f, 101.3f, 122.8f, 150.2f, 177.6f, 148.6f, 119.3f, 101f};
+    public List<float> hipReferenceData = new List<float> {109.4f, 101.6f, 102f, 110.9f, 123f, 110.9f, 104.2f,100.6f};
+    public List<float> timeReferenceData = new List<float> {2.6f, 1.17f, 0.36f, 0.44f, 1.23f, 0.9f, 0.3f, 0.47f};
 
     public void AddToList(float data, string thing)
     {
