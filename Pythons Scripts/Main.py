@@ -32,7 +32,7 @@ def start():
         print("Ankle Location: ", str(location_points[BodyPart.Ankle.value]) +
               " Hip Location: ", str(location_points[BodyPart.Hip.value]) +
               " Knee Location: ", str(location_points[BodyPart.Knee.value]) +
-              " Shoulder ", str(location_points[BodyPart.Shoulder.value]))
+              " Shoulder Location", str(location_points[BodyPart.Shoulder.value]))
 
         knee_angle, hip_angle = find_angles(location_points)
         print("Knee Angle: ", knee_angle)

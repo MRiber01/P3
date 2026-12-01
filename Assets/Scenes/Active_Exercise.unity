@@ -564,7 +564,7 @@ GameObject:
   - component: {fileID: 271055534}
   - component: {fileID: 271055533}
   m_Layer: 5
-  m_Name: Image
+  m_Name: BG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -654,14 +654,15 @@ RectTransform:
   m_GameObject: {fileID: 295025358}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.97076017, y: 0.97076017, z: 0.97076017}
+  m_LocalScale: {x: 1.7529987, y: 1.7529987, z: 1.7529987}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 369423985}
+  m_Children:
+  - {fileID: 369423985}
+  m_Father: {fileID: 343991142}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.004211426, y: -0.050827026}
+  m_AnchoredPosition: {x: -365.01306, y: 79}
   m_SizeDelta: {x: 574.82, y: 323.34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &295025360
@@ -677,7 +678,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SpriteLessUI.Runtime::SpriteLessUI.SpriteLessImage
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -743,7 +744,7 @@ GameObject:
   - component: {fileID: 300218501}
   - component: {fileID: 300218500}
   m_Layer: 5
-  m_Name: Image
+  m_Name: ProgressBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -931,7 +932,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 271055532}
-  - {fileID: 369423985}
+  - {fileID: 295025359}
   - {fileID: 87502386}
   - {fileID: 1158137927}
   - {fileID: 300218499}
@@ -968,17 +969,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 369423984}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.8058, y: 1.8058, z: 1.8058}
+  m_LocalScale: {x: 1.0301204, y: 1.0301204, z: 1.0301204}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 295025359}
-  m_Father: {fileID: 343991142}
+  m_Children: []
+  m_Father: {fileID: 295025359}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -365.0055, y: 133.7041}
+  m_AnchoredPosition: {x: 0.0043029785, y: 0.052383423}
   m_SizeDelta: {x: 512, y: 288}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &369423987
@@ -1135,10 +1135,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47fd6dac685bea74bbb1416eb795015d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  checkPointPrefab: {fileID: 4808693121680190348, guid: 37d3d2ab31ad02d4b8fba78be4106648, type: 3}
+  checkPointPrefabAsset: {fileID: 4808693121680190348, guid: 37d3d2ab31ad02d4b8fba78be4106648, type: 3}
   standardLenght: 650
-  standardCheckPointDistance: 200
-  amountOfCheckPoints: 6
+  standardCheckPointDistance: 250
   Ankle: {fileID: 1369738721}
   Knee: {fileID: 1666590406}
   Hip: {fileID: 819630998}
@@ -1857,7 +1856,7 @@ GameObject:
   - component: {fileID: 1158137929}
   - component: {fileID: 1158137928}
   m_Layer: 5
-  m_Name: Feedback
+  m_Name: Feedback_Image
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2116,6 +2115,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f34e09087699d441e82e5ae5b9f1ad49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataLists
+  kneeReferenceData:
+  - 0
+  hipReferenceData:
+  - 0
+  timeReferenceData:
+  - 0
 --- !u!1 &1369738721
 GameObject:
   m_ObjectHideFlags: 0
@@ -2129,6 +2134,8 @@ GameObject:
   - component: {fileID: 1369738722}
   - component: {fileID: 1369738726}
   - component: {fileID: 1369738725}
+  - component: {fileID: 1369738727}
+  - component: {fileID: 1369738728}
   m_Layer: 0
   m_Name: Ankle
   m_TagString: Ankle
@@ -2223,7 +2230,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -2256,6 +2263,30 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1369738727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1369738721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 881969f5e7fbe4030a3e48d5c1ad8e34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResetCP
+--- !u!114 &1369738728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1369738721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e1b78af680134fe59790921f7825847, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DistNTime
 --- !u!1 &1459199840
 GameObject:
   m_ObjectHideFlags: 0

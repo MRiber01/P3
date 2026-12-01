@@ -9,6 +9,11 @@ TagManager:
   - Hip
   - Shoulder
   - DataLists
+  - StartLoc
+  - MaxExtend
+  - MaxFlex
+  - CP_pos3
+  - CP_pos4
   layers:
   - Default
   - TransparentFX
