@@ -4,7 +4,7 @@ public class CheckPointController : MonoBehaviour
 {
     [SerializeField] GameObject checkPointPrefab;
     [SerializeField] private float standardLenght = 650;
-    [SerializeField] private float standardCheckPointDistance = 10;
+    [SerializeField] private float standardCheckPointDistance = 250;
     [SerializeField] private int amountOfCheckPoints = 5;
     
     public GameObject Ankle;
@@ -38,8 +38,10 @@ public class CheckPointController : MonoBehaviour
             checkPoints[i] = Instantiate(checkPointPrefab, nextCheckPoint, Quaternion.identity);
         }
         
-        checkPoints[1].tag = "StartLoc";
         checkPoints[0].tag = "MaxFlex";
+        checkPoints[1].tag = "StartLoc";
+        checkPoints[2].tag = "CP_pos3";
+        checkPoints[3].tag = "CP_pos4";
         checkPoints[4].tag = "MaxExtend";
     }
     

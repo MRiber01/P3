@@ -15,7 +15,7 @@ public class CheckPointScript : MonoBehaviour
         if (other.CompareTag("Ankle") && CP_Checked == false)
         {
             //Debug.Log(other.gameObject.name);
-            GetComponent<Renderer>().material.color = Color.green;
+            //GetComponent<Renderer>().material.color = Color.green;
             
             CP_Checked = true;
             userData = new UserDataCheckPoint();
