@@ -15,6 +15,7 @@ public class DataLists : MonoBehaviour
 
     public static float maxDistance;
     public static float maxXPosition;
+    public static float startpos;
     
     private void Start()
     {

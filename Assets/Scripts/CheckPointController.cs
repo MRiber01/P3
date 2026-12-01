@@ -39,6 +39,8 @@ public class CheckPointController : MonoBehaviour
             checkPoints[i] = Instantiate(checkPointPrefabAsset, nextCheckPoint, Quaternion.identity);
         }
         
+        DataLists.startpos = checkPoints[1].transform.position.x;
+        
         checkPoints[0].tag = "MaxFlex";
         checkPoints[1].tag = "StartLoc";
         checkPoints[2].tag = "CP_pos3";
@@ -62,15 +64,16 @@ public class CheckPointController : MonoBehaviour
         }
     }
 
-    public static void scalePointDistance(float maxXPos, float maxDist, GameObject checkPoint1, GameObject checkPoint2, GameObject checkPoint3, GameObject checkPoint4, GameObject checkPoint5)
+    public static void scalePointDistance(float maxXPos, GameObject checkPoint1, GameObject checkPoint2, GameObject checkPoint3, GameObject checkPoint4, GameObject checkPoint5)
     {
-        float newDistance = maxDist / 4;
-        float halfDistance = newDistance / 2;
+        float distance = maxXPos - DataLists.startpos;
+        float newDistance = distance / 4;
+        float doubledDistance = newDistance * 1.3f;
         
-        checkPoint1.transform.position = new Vector3(maxXPos - maxDist - newDistance - halfDistance, checkPoint1.transform.position.y, checkPoint1.transform.position.z);
-        checkPoint2.transform.position = new Vector3(maxXPos - maxDist, checkPoint2.transform.position.y, checkPoint2.transform.position.z);
-        checkPoint3.transform.position = new Vector3(maxXPos - newDistance - newDistance - halfDistance - halfDistance, checkPoint3.transform.position.y, checkPoint3.transform.position.z);
-        checkPoint4.transform.position = new Vector3(maxXPos - newDistance - halfDistance, checkPoint4.transform.position.y, checkPoint4.transform.position.z);
+        checkPoint1.transform.position = new Vector3(DataLists.startpos - doubledDistance, checkPoint1.transform.position.y, checkPoint1.transform.position.z);
+        checkPoint2.transform.position = new Vector3(DataLists.startpos, checkPoint2.transform.position.y, checkPoint2.transform.position.z);
+        checkPoint3.transform.position = new Vector3(maxXPos - doubledDistance - doubledDistance, checkPoint3.transform.position.y, checkPoint3.transform.position.z);
+        checkPoint4.transform.position = new Vector3(maxXPos - doubledDistance, checkPoint4.transform.position.y, checkPoint4.transform.position.z);
         checkPoint5.transform.position = new Vector3(maxXPos, checkPoint5.transform.position.y, checkPoint5.transform.position.z);
     }
 }

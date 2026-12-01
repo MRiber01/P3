@@ -71,8 +71,8 @@ public class ResetCP : MonoBehaviour
         if (collider.CompareTag("MaxFlex") || collider.CompareTag("MaxExtend") && collider.GetComponent<Renderer>().material.color == Color.green)
             UnCheck(collider);
 
-        if (collider.CompareTag("StartLoc") && DataLists.maxDistance >= 100)
-            CheckPointController.scalePointDistance(DataLists.maxXPosition, DataLists.maxDistance, checkPoint1, checkPoint2, checkPoint3, checkPoint4, checkPoint5);
+        if (collider.CompareTag("StartLoc") && DataLists.maxDistance >= 30)
+            CheckPointController.scalePointDistance(DataLists.maxXPosition, checkPoint1, checkPoint2, checkPoint3, checkPoint4, checkPoint5);
     }
     
     private void UnCheck(Collider collider)
