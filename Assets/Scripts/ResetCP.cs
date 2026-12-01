@@ -6,8 +6,8 @@ using UnityEngine;
 
 public class ResetCP : MonoBehaviour
 {
-    public List<GameObject> checkPoints = new List<GameObject>();
-    private bool checkPointsFound = false;
+    public static List<GameObject> checkPoints = new List<GameObject>();
+    public static bool checkPointsFound = false;
     
     private GameObject checkPoint1;
     private GameObject checkPoint2;
@@ -15,11 +15,13 @@ public class ResetCP : MonoBehaviour
     private GameObject checkPoint4;
     private GameObject checkPoint5;
     
-    public bool MaxFlexFound = false;
-    public bool StartLocFound = false;
-    public bool CP_point3Found = false;
-    public bool CP_point4Found = false;
-    public bool MaxExtendFound = false;
+    private bool MaxFlexFound = false;
+    private bool StartLocFound = false;
+    private bool CP_point3Found = false;
+    private bool CP_point4Found = false;
+    private bool MaxExtendFound = false;
+    
+    public static GameObject lastHitPoint = null;
     
     private void OnTriggerEnter(Collider other)
     {
@@ -42,13 +44,15 @@ public class ResetCP : MonoBehaviour
                 GameObject point = checkPoints[i];
                 point.GetComponent<Renderer>().material.color = Color.grey;
             }
-            
+
             checkPointsFound = true;
         }
+        
+        lastHitPoint = GameObject.FindGameObjectWithTag(other.tag);
 
         if (other.GetComponent<Renderer>().material.color == Color.green)
         {
-            UnCheck();
+            UnCheck(other);
             other.GetComponent<Renderer>().material.color = Color.green;
         }
         
@@ -64,21 +68,25 @@ public class ResetCP : MonoBehaviour
         if (collider.CompareTag(tag) && collider.GetComponent<Renderer>().material.color == Color.grey)
         {
             collider.GetComponent<Renderer>().material.color = Color.green;
-            Debug.Log("Turned green " + tag);
         }
         
         if (collider.CompareTag("MaxFlex") || collider.CompareTag("MaxExtend") && collider.GetComponent<Renderer>().material.color == Color.green)
-            UnCheck();
+            UnCheck(collider);
     }
     
-    private void UnCheck()
+    private void UnCheck(Collider collider)
     {
         checkPoint1.GetComponent<Renderer>().material.color = Color.grey;
         checkPoint2.GetComponent<Renderer>().material.color = Color.grey;
         checkPoint3.GetComponent<Renderer>().material.color = Color.grey;
         checkPoint4.GetComponent<Renderer>().material.color = Color.grey;
         checkPoint5.GetComponent<Renderer>().material.color = Color.grey;
-        
+
+        if (collider.CompareTag("MaxFlex"))
+            checkPoint1.GetComponent<Renderer>().material.color = Color.green;
+        else if (collider.CompareTag("MaxExtend"))
+            checkPoint5.GetComponent<Renderer>().material.color = Color.green;
+            
         MaxFlexFound = false;
         StartLocFound = false; 
         CP_point3Found = false; 

@@ -13,6 +13,8 @@ public class DataLists : MonoBehaviour
     public List<float> hipReferenceData = new List<float> {0f};
     public List<float> timeReferenceData = new List<float> {0f};
 
+    public static float maxDistance;
+    
     private void Start()
     {
         kneeUserData = new List<float> ();

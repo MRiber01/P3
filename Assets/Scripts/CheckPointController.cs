@@ -59,4 +59,16 @@ public class CheckPointController : MonoBehaviour
             CreateCheckPoints();
         }
     }
+
+    public void scalePointDistance(float distance)
+    {
+        float newDistance = distance / 4;
+        
+        for (int i = 2; i < amountOfCheckPoints; i++)
+        {
+            Vector3 nextCheckPoint = checkPoints[i-1].transform.position;
+            nextCheckPoint.x += newDistance;
+            checkPoints[i] = Instantiate(checkPointPrefab, nextCheckPoint, Quaternion.identity);
+        }
+    }
 }
