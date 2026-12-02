@@ -1147,7 +1147,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Be aware wile using the program:
+  m_text: 'Be aware while using the program:
 
 '
   m_isRightToLeft: 0
