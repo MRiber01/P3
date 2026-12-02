@@ -10,7 +10,7 @@
     <list default="true" id="f5327cc5-2708-494d-b8a8-570264cf0526" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/CheckPointController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CheckPointController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/DataLists.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/DataLists.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ResetCP.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ResetCP.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,7 +57,7 @@
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "cidr.known.project.marker": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "UserRefCompare",
+    "git-widget-placeholder": "UserDataFromCheckPoints",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -115,6 +115,7 @@
       <workItem from="1795008373971" duration="489000" />
       <workItem from="1795035700724" duration="2191000" />
       <workItem from="1796029899461" duration="1968000" />
+      <workItem from="1796218216148" duration="246000" />
     </task>
     <servers />
   </component>

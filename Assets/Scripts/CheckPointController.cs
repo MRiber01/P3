@@ -63,17 +63,4 @@ public class CheckPointController : MonoBehaviour
             CreateCheckPoints();
         }
     }
-
-    public static void scalePointDistance(float maxXPos, GameObject checkPoint1, GameObject checkPoint2, GameObject checkPoint3, GameObject checkPoint4, GameObject checkPoint5)
-    {
-        float distance = maxXPos - DataLists.startpos;
-        float newDistance = distance / 4;
-        float doubledDistance = newDistance * 1.3f;
-        
-        checkPoint1.transform.position = new Vector3(DataLists.startpos - doubledDistance, checkPoint1.transform.position.y, checkPoint1.transform.position.z);
-        checkPoint2.transform.position = new Vector3(DataLists.startpos, checkPoint2.transform.position.y, checkPoint2.transform.position.z);
-        checkPoint3.transform.position = new Vector3(maxXPos - doubledDistance - doubledDistance, checkPoint3.transform.position.y, checkPoint3.transform.position.z);
-        checkPoint4.transform.position = new Vector3(maxXPos - doubledDistance, checkPoint4.transform.position.y, checkPoint4.transform.position.z);
-        checkPoint5.transform.position = new Vector3(maxXPos, checkPoint5.transform.position.y, checkPoint5.transform.position.z);
-    }
 }
