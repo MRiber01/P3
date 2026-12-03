@@ -1135,13 +1135,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47fd6dac685bea74bbb1416eb795015d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  checkPointPrefabAsset: {fileID: 4808693121680190348, guid: 37d3d2ab31ad02d4b8fba78be4106648, type: 3}
+  checkPointPrefab: {fileID: 4808693121680190348, guid: 37d3d2ab31ad02d4b8fba78be4106648, type: 3}
+  ankle: {fileID: 1369738721}
+  knee: {fileID: 1666590406}
   standardLenght: 650
   standardCheckPointDistance: 250
-  Ankle: {fileID: 1369738721}
-  Knee: {fileID: 1666590406}
-  Hip: {fileID: 819630998}
-  Shoulder: {fileID: 1459199840}
+  amountOfCheckPoints: 5
 --- !u!4 &546847531
 Transform:
   m_ObjectHideFlags: 0
@@ -2115,12 +2114,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f34e09087699d441e82e5ae5b9f1ad49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataLists
-  kneeReferenceData:
-  - 0
-  hipReferenceData:
-  - 0
-  timeReferenceData:
-  - 0
 --- !u!1 &1369738721
 GameObject:
   m_ObjectHideFlags: 0
@@ -2136,6 +2129,7 @@ GameObject:
   - component: {fileID: 1369738725}
   - component: {fileID: 1369738727}
   - component: {fileID: 1369738728}
+  - component: {fileID: 1369738729}
   m_Layer: 0
   m_Name: Ankle
   m_TagString: Ankle
@@ -2270,7 +2264,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1369738721}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 881969f5e7fbe4030a3e48d5c1ad8e34, type: 3}
   m_Name: 
@@ -2282,11 +2276,23 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1369738721}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9e1b78af680134fe59790921f7825847, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DistNTime
+--- !u!114 &1369738729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1369738721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be94f3e9f6dce0844be8cc426d385971, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1459199840
 GameObject:
   m_ObjectHideFlags: 0
@@ -2407,13 +2413,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PointLocation
   exerciseCamera: {fileID: 1909332573}
-  Ankle: {fileID: 1369738721}
-  Knee: {fileID: 1666590406}
-  Hip: {fileID: 819630998}
-  Shoulder: {fileID: 1459199840}
-  AK_line: {fileID: 999115305}
-  KH_line: {fileID: 1164233706}
-  HS_line: {fileID: 125064094}
+  ankle: {fileID: 1369738721}
+  knee: {fileID: 1666590406}
+  hip: {fileID: 819630998}
+  shoulder: {fileID: 1459199840}
+  AK_Line: {fileID: 999115305}
+  KH_Line: {fileID: 1164233706}
+  HS_Line: {fileID: 125064094}
   koordinateArray: []
 --- !u!4 &1549400809
 Transform:

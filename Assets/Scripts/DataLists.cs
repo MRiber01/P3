@@ -4,18 +4,13 @@ using UnityEngine;
 
 public class DataLists : MonoBehaviour
 {   
-    private static List<float> kneeUserData;
-    private static List<float> hipUserData;
-    private static List<float> timeUserData;
+    public static List<float> kneeUserData;
+    public static List<float> hipUserData;
+    public static List<float> timeUserData;
     
-    //Inset ref data in the squirly brackets :)
-    public List<float> kneeReferenceData;
-    public List<float> hipReferenceData;
-    public List<float> timeReferenceData;
-
-    public static float maxDistance;
-    public static float maxXPosition;
-    public static float startpos;
+    public static List<float> kneeReferenceData;
+    public static List<float> hipReferenceData;
+    public static List<float> timeReferenceData;
     
     private void Start()
     {
@@ -49,15 +44,5 @@ public class DataLists : MonoBehaviour
         kneeUserData.Clear();
         hipUserData.Clear();
         timeUserData.Clear();
-    }
-    
-    public static void SetMaxDistance (float data)
-    {
-        maxDistance = data;
-    }
-    
-    public static void SetMaxXPos (float data)
-    {
-        maxXPosition = data;
     }
 }
