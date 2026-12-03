@@ -27,10 +27,11 @@ public class AnkleScript : MonoBehaviour
         timeSinceLastCheckpoint += Time.deltaTime;
         
         //Current distance from start position
-        float distanceFromStart = transform.position.x - CheckPointController.checkPoints[1].transform.position.x;
+        float distanceFromStart = transform.position.x - CheckPointController.CheckPoints[1].transform.position.x;
         //Last hit checkpoints distance from start position
-        float lastDistanceFromStart = LastHitCheckpoint.transform.position.x -  CheckPointController.checkPoints[1].transform.position.x;
+        float lastDistanceFromStart = LastHitCheckpoint.transform.position.x - CheckPointController.CheckPoints[1].transform.position.x;
 
+        //Check if user is moving forwards or backwards
         if (distanceFromStart > lastDistanceFromStart)
         {
             IsIncreasing = true;

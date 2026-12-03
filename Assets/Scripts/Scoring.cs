@@ -21,13 +21,56 @@ public static class Scoring
     
     public static void InitiateScoring()
     {
-        int index = DataLists.hipUserData.Count-1;
+        int index = DataLists.kneeUserData.Count-1;
         
-        //float kneeDeviationScore = DataLists.kneeUserData[index] / DataLists.kneeReferenceData[];
+        float userKneeData = DataLists.kneeUserData[index];
+        float userHipData = DataLists.hipUserData[index];
+        float userTimeData = DataLists.timeUserData[index];
+
+        int refDataIndex = FindRefDataIndex();
+        float refKneeData = DataLists.kneeReferenceData[refDataIndex];
+        float refHipData = DataLists.hipReferenceData[refDataIndex];
+        float refTimeData = DataLists.timeReferenceData[refDataIndex];
         
+        kneeDeviationScores.Add(userKneeData/refKneeData);
+        hipDeviationScores.Add(userHipData/refHipData);
+        timeDeviationScores.Add(userTimeData/refTimeData);
         
+        weightedScore = kneeAngleWeight * kneeDeviationScores.Last()
+            + hipAngleWeight * hipDeviationScores.Last()
+            + timeWeight* timeDeviationScores.Last();
+
+        deviatedScore = (weightedScore / baseScore) * 100;
+        finalScore = Mathf.Abs(100-deviatedScore);
         
+        finalScores.Add(finalScore);
+
+    }
+
+    private static int FindRefDataIndex()
+    {
+        int index = -1;
+        int refDataIndex;
+
+        for (int i = 0; i < CheckPointController.CheckPoints.Length; i++)
+        {
+            if (CheckPointController.CheckPoints[i] == AnkleScript.LastHitCheckpoint)
+            {
+                index = i;
+            }
+        }
+
+        if (AnkleScript.IsIncreasing)
+        {
+            refDataIndex = index;
+        }
+        else
+        {
+            refDataIndex = index+4;
+        }
         
+        return refDataIndex;
+
     }
     
 }
