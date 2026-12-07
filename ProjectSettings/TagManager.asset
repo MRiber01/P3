@@ -15,6 +15,7 @@ TagManager:
   - CP_pos3
   - CP_pos4
   - FeedbackController
+  - ExerciseCam
   layers:
   - Default
   - TransparentFX
