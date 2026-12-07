@@ -11,16 +11,14 @@ public class DistNTime : MonoBehaviour
 
     private float time1;
     private float time2;
-
+    
     void Update()
     {
         pointLocation = gameObject.transform.position;
 
-        if (ResetCP.checkPointsFound)
+        Debug.Log(CheckPointController.IsCheckpointsActive);
+        if (CheckPointController.IsCheckpointsActive)
         {
-            float dist = UserDataCheckPoint.UpdateMaxDistance(X_distFromStart, gameObject);
-            UserDataCheckPoint.SaveMaxDistance(dist, X_distFromStart);
-            
             X_distFromStart = pointLocation.x - startPointLocation.x;
             startPointLocation = GameObject.FindGameObjectWithTag("StartLoc").transform.position;
             
@@ -32,7 +30,7 @@ public class DistNTime : MonoBehaviour
             lastX_distFromStart = X_distFromStart;
         }
         
-        if (ResetCP.checkPointsFound)
+        if (CheckPointController.IsCheckpointsActive)
             UserDataCheckPoint.FindIndexNTime(ResetCP.lastHitPoint, ResetCP.checkPoints, time1, time2);
     }
 

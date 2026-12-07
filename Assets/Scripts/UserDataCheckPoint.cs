@@ -75,10 +75,6 @@ public class UserDataCheckPoint
 
         switch (point1Index)
         {
-            default:
-                point2 = points[point1Index];
-                break;
-            
             case 4:
                 point2 = points[point1Index - 1];
                 break;
@@ -107,12 +103,17 @@ public class UserDataCheckPoint
             case 0:
                 point2 = points[point1Index + 1];
                 break;
+            
+            default:
+                point2 = points[point1Index];
+                break;
         }
         int point2Index = points.IndexOf(point2);
         
         if (point1Time >= 0 && point2Time >= 0)
         {
             DataLists.AddToList(FindTotalTime(point1Time, point2Time), "time");
+            
         }
     }
 
@@ -126,6 +127,7 @@ public class UserDataCheckPoint
             point2BoolTime = false;
             FindPoint1Time();
         }
+        Debug.Log("Other: " + timeBetweenPoints);
         return timeBetweenPoints;
     }
     
@@ -147,23 +149,5 @@ public class UserDataCheckPoint
             point2BoolTime = true;
         }
         return point2Time;
-    }
-
-    public static float UpdateMaxDistance(float maxDistance, GameObject anklePoint)
-    {
-        if (maxDistance > maxDist && maxDistance <= maxDist + 100)
-        {
-            maxDist = maxDistance;
-            DataLists.SetMaxXPos(anklePoint.transform.position.x);
-        }
-        return maxDist;
-    }
-    
-    public static void SaveMaxDistance (float maxDistance, float currentDistance)
-    {
-        if (maxDistance > 150f && currentDistance < 0f)
-        {
-            DataLists.SetMaxDistance(maxDistance);
-        }
     }
 }

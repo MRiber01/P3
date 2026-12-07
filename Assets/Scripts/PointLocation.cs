@@ -1,35 +1,23 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Runtime.InteropServices;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PointLocation : MonoBehaviour
 {
     public Camera exerciseCamera;
-    public GameObject Ankle;
-    public GameObject Knee;
-    public GameObject Hip;
-    public GameObject Shoulder;
+    public GameObject ankle;
+    public GameObject knee;
+    public GameObject hip;
+    public GameObject shoulder;
     
-    public LineRenderer AK_line;
-    public LineRenderer KH_line;
-    public LineRenderer HS_line;
+    public LineRenderer AK_Line;
+    public LineRenderer KH_Line;
+    public LineRenderer HS_Line;
     
     public List<float> koordinateArray;
     
     void Start()
     {
         exerciseCamera.transform.position = new Vector3(1280, -720, 1200);
-        /*
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-            Camera.main.transform.position = new Vector3(867, -490, 1169);
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            exerciseCamera.transform.position = new Vector3(1280, -720, 120);
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            exerciseCamera.transform.position = new Vector3(1280, -782, 1169);
-        */
         koordinateArray = new List<float>{0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f};
     }
     
@@ -40,14 +28,14 @@ public class PointLocation : MonoBehaviour
             koordinateArray = Server.listOfXY;
         }
         
-        SetPos(koordinateArray[0], koordinateArray[1], Ankle);
-        SetPos(koordinateArray[2], koordinateArray[3], Knee);
-        SetPos(koordinateArray[4], koordinateArray[5], Hip);
-        SetPos(koordinateArray[6], koordinateArray[7], Shoulder);
+        SetPos(koordinateArray[0], koordinateArray[1], ankle);
+        SetPos(koordinateArray[2], koordinateArray[3], knee);
+        SetPos(koordinateArray[4], koordinateArray[5], hip);
+        SetPos(koordinateArray[6], koordinateArray[7], shoulder);
         
-        DrawLine(Ankle, Knee, AK_line);
-        DrawLine(Knee, Hip, KH_line);
-        DrawLine(Hip, Shoulder, HS_line);
+        DrawLine(ankle, knee, AK_Line);
+        DrawLine(knee, hip, KH_Line);
+        DrawLine(hip, shoulder, HS_Line);
     }
     
     void SetPos(float x, float y, GameObject Point)
@@ -79,7 +67,9 @@ public class PointLocation : MonoBehaviour
                 line.SetPosition(1, EndPos);
             }
             else
+            {
                 line.enabled = false;
+            }
         }
     }
 

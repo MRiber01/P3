@@ -12,15 +12,15 @@ kernel = np.ones((5, 5), np.uint8)
 
 #Initial thresholds for finding colors:
 #Green color (Ankle):
-green_lower = np.array([40, 0 , 0], np.uint8)
+green_lower = np.array([40, 30 , 50], np.uint8)
 green_upper = np.array([90, 255, 255], np.uint8)
 #Red color (Hip)
 red_lower1 = np.array([0, 120, 100], np.uint8)
-red_upper1 = np.array([15, 255, 255], np.uint8)
+red_upper1 = np.array([13, 255, 255], np.uint8)
 red_lower2 = np.array([170, 120, 100], np.uint8)
 red_upper2 = np.array([180, 255, 255], np.uint8)
 #Yellow color (Knee)
-yellow_lower = np.array([15, 100, 100], np.uint8)
+yellow_lower = np.array([13, 100, 100], np.uint8)
 yellow_upper = np.array([30, 255, 255], np.uint8)
 #Blue color (Shoulder)
 blue_lower = np.array([90, 0, 120], np.uint8)
