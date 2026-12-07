@@ -21,7 +21,7 @@ public class ResetCP : MonoBehaviour
     private bool CP_point4Found = false;
     private bool MaxExtendFound = false;
     
-    public static GameObject lastHitPoint = null;
+    public static GameObject lastHitPoint;
     
     private void OnTriggerEnter(Collider other)
     {

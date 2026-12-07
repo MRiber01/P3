@@ -62,6 +62,7 @@ public class AnkleScript : MonoBehaviour
         DataLists.AddToList(CalculateAngles.FindAngle("hip"), "hip");
         DataLists.AddToList(CalculateAngles.FindAngle("knee"), "knee");
         DataLists.AddToList(timeSinceLastCheckpoint, "time");
+        Scoring.CalculateScore();
         
         Debug.Log("Knee: "+DataLists.kneeUserData.Last());
         Debug.Log("Hip: "+DataLists.hipUserData.Last());

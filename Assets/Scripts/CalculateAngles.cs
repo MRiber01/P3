@@ -43,7 +43,6 @@ public class CalculateAngles
             angle = Vector3.Angle(vector1, vector2);
         }
         
-        Debug.Log(angleType + " angle: " + angle);
         return angle;
     }
 }

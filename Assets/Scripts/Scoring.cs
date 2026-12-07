@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using Unity.VisualScripting;
 
 public static class Scoring
 {
@@ -18,14 +20,13 @@ public static class Scoring
     private static List<float> hipDeviationScores = new List<float>();
     private static List<float> timeDeviationScores = new List<float>();
     
-    
-    public static void InitiateScoring()
+    public static void CalculateScore()
     {
-        int index = DataLists.kneeUserData.Count-1;
+        int userDataIndex = DataLists.kneeUserData.Count-1;
         
-        float userKneeData = DataLists.kneeUserData[index];
-        float userHipData = DataLists.hipUserData[index];
-        float userTimeData = DataLists.timeUserData[index];
+        float userKneeData = DataLists.kneeUserData[userDataIndex];
+        float userHipData = DataLists.hipUserData[userDataIndex];
+        float userTimeData = DataLists.timeUserData[userDataIndex];
 
         int refDataIndex = FindRefDataIndex();
         float refKneeData = DataLists.kneeReferenceData[refDataIndex];
@@ -43,22 +44,22 @@ public static class Scoring
         deviatedScore = (weightedScore / baseScore) * 100;
         finalScore = Mathf.Abs(100-deviatedScore);
         
+        Debug.Log("Score: "+finalScore);
         finalScores.Add(finalScore);
+        
+        GameObject.FindGameObjectWithTag("FeedbackController").GetComponent<FeedbackController>().GiveFeedback(
+            finalScore, 
+            kneeDeviationScores[userDataIndex], 
+            hipDeviationScores[userDataIndex],
+            timeDeviationScores[userDataIndex]);
 
     }
 
     private static int FindRefDataIndex()
     {
-        int index = -1;
         int refDataIndex;
 
-        for (int i = 0; i < CheckPointController.CheckPoints.Length; i++)
-        {
-            if (CheckPointController.CheckPoints[i] == AnkleScript.LastHitCheckpoint)
-            {
-                index = i;
-            }
-        }
+        int index = Array.IndexOf(CheckPointController.CheckPoints, AnkleScript.LastHitCheckpoint);
 
         if (AnkleScript.IsIncreasing)
         {
@@ -66,7 +67,15 @@ public static class Scoring
         }
         else
         {
-            refDataIndex = index+4;
+            refDataIndex = index switch
+            {
+                0 => 0,
+                1 => 7,
+                2 => 6,
+                3 => 5,
+                4 => 4,
+                _ => -1
+            };
         }
         
         return refDataIndex;
