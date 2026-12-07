@@ -1554,6 +1554,66 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1143511124}
   m_CullTransparentMesh: 1
+--- !u!1 &1367041053
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1367041055}
+  - component: {fileID: 1367041054}
+  m_Layer: 0
+  m_Name: FeedbackController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1367041054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367041053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45e538749550e46019dee8b2077de9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SessionFeedback
+  possibleSmiley:
+  - {fileID: 2800000, guid: 135d88228ff6e90438086896ad91d64b, type: 3}
+  - {fileID: 2800000, guid: 7ba3f058ba6cbab45adaa66e25a6e04a, type: 3}
+  - {fileID: 2800000, guid: 1a13118f872c9774482df993b6fc5919, type: 3}
+  - {fileID: 2800000, guid: c71b2fb26d14bbe4fb20a6ff17e6febb, type: 3}
+  - {fileID: 2800000, guid: e7190aa68be0ec24ab82a8f7deed6d1c, type: 3}
+  smileyPlaceholder: {fileID: 165127600}
+  possibleComments:
+  - 
+  - Knee too low!
+  - Knee too high!
+  - Lean more forward!
+  - Lean more back!
+  - Too slow!
+  - Too fast!
+  commentPlaceholder: {fileID: 1580716436}
+--- !u!4 &1367041055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1367041053}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 960.45, y: 540.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1369874775
 GameObject:
   m_ObjectHideFlags: 0
@@ -2435,3 +2495,4 @@ SceneRoots:
   - {fileID: 511717466}
   - {fileID: 15364439}
   - {fileID: 1795668953}
+  - {fileID: 1367041055}

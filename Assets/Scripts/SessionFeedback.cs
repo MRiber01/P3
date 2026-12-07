@@ -1,32 +1,113 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class SessionFeedback : MonoBehaviour
 {
+    // 5 smileys available
+    [SerializeField] private List<Texture2D> possibleSmiley;
+    private List<int> smileysCount;
+    string mostShownSmiley;
+    private Sprite smiley;
     public Image smileyPlaceholder;
-    Image smiley;
     
+    // 7 comments available
+    [SerializeField] private List<string> possibleComments;
+    private List<int> commentCount;
+    string mostShownComment;
+    private string comment;
     public TMP_Text commentPlaceholder;
-    string comment;
-    
+
     void Start()
     {
-        smiley = smileyPlaceholder;
-        comment = commentPlaceholder.text;
+        smileysCount = new List<int>{0,0,0,0,0};
+        smileyRating();
     }
 
-    private Image smileyRating()
+    private void smileyRating()
     {
+        int amountShown = 0;
         
+        for (int i = 0; i < possibleSmiley.Count; i++)
+        {
+            for (int j = 0; j < DataLists.smileyScoreData.Count; j++)
+            {
+                if (possibleSmiley[i].name == DataLists.smileyScoreData[j])
+                    smileysCount[i]++;
+            }
+        }
         
-        return smiley;
+        for (int i = 0; i < smileysCount.Count; i++)
+        {
+            print("smiley count: " + smileysCount[i]);
+            
+            if (smileysCount[i] > amountShown)
+            {
+                amountShown = smileysCount[i];
+                mostShownSmiley = possibleSmiley[i].name;
+            }
+        }
+
+        switch (mostShownSmiley)
+        {
+            case "Smiley_1":
+                smiley = Sprite.Create(possibleSmiley[0], 
+                    new Rect(0, 0, possibleSmiley[0].width, possibleSmiley[0].height), 
+                    new Vector2(possibleSmiley[0].width/2, possibleSmiley[0].height/2) );
+                smileyPlaceholder.sprite = smiley;
+                break;
+            case "Smiley_2":
+                smiley = Sprite.Create(possibleSmiley[1], 
+                    new Rect(0, 0, possibleSmiley[1].width, possibleSmiley[1].height), 
+                    new Vector2(possibleSmiley[1].width/2, possibleSmiley[1].height/2) );
+                smileyPlaceholder.sprite = smiley;
+                break;
+            case "Smiley_3":
+                smiley = Sprite.Create(possibleSmiley[2], 
+                    new Rect(0, 0, possibleSmiley[2].width, possibleSmiley[2].height), 
+                    new Vector2(possibleSmiley[2].width/2, possibleSmiley[2].height/2) );
+                smileyPlaceholder.sprite = smiley;
+                break;
+            case "Smiley_4":
+                smiley = Sprite.Create(possibleSmiley[3], 
+                    new Rect(0, 0, possibleSmiley[3].width, possibleSmiley[3].height), 
+                    new Vector2(possibleSmiley[3].width/2, possibleSmiley[3].height/2) );
+                smileyPlaceholder.sprite = smiley;
+                break;
+            case "Smiley_5":
+                smiley = Sprite.Create(possibleSmiley[4], 
+                    new Rect(0, 0, possibleSmiley[4].width, possibleSmiley[4].height), 
+                    new Vector2(possibleSmiley[4].width/2, possibleSmiley[4].height/2) );
+                smileyPlaceholder.sprite = smiley;
+                break;
+        }
     }
     
-    private string commentRating()
+    private void commentRating()
     {
+        int amountShown = 0;
+        
+        for (int i = 0; i < possibleComments.Count; i++)
+        {
+            for (int j = 0; j < DataLists.commentScoreData.Count; j++)
+            {
+                if (possibleComments[i] == DataLists.commentScoreData[j].text)
+                    commentCount[i]++;
+            }
+        }
+        
+        for (int i = 0; i < smileysCount.Count; i++)
+        {
+            print("smiley count: " + smileysCount[i]);
+            
+            if (smileysCount[i] > amountShown)
+            {
+                amountShown = smileysCount[i];
+                mostShownSmiley = possibleSmiley[i].name;
+            }
+        }
         
         
-        return comment;
     }
 }
