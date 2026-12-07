@@ -48,6 +48,11 @@ public class AnkleScript : MonoBehaviour
         CheckPointScript checkPointScript = other.gameObject.GetComponent<CheckPointScript>();
         if (checkPointScript.CP_Checked)
         {
+            if (!IsIncreasing)
+            {
+               CheckPointController.UncheckAll();
+               checkPointScript.Check();
+            }
             return;
         }
         
