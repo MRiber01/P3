@@ -2911,7 +2911,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FBReplayController
   camera: {fileID: 962271623}
   quadRenderer: {fileID: 0}
-  quadImage: {fileID: 0}
 --- !u!1 &1902762527
 GameObject:
   m_ObjectHideFlags: 0
