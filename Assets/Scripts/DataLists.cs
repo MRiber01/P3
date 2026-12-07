@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class DataLists : MonoBehaviour
 {   
@@ -12,6 +13,9 @@ public class DataLists : MonoBehaviour
     public static List<float> hipReferenceData;
     public static List<float> timeReferenceData;
     
+    public static List<Image> smileyScoreData;
+    public static List<string> commentScoreData;
+    
     private void Start()
     {
         kneeReferenceData = new List<float> {76.3f, 101.3f, 122.8f, 150.2f, 177.6f, 148.6f, 119.3f, 101f};
@@ -21,6 +25,9 @@ public class DataLists : MonoBehaviour
         kneeUserData = new List<float> ();
         hipUserData = new List<float> ();
         timeUserData = new List<float> ();
+        
+        smileyScoreData = new List<Image> ();
+        commentScoreData = new List<string> ();
     }
 
     public static void AddToList(float data, string thing)
@@ -37,6 +44,12 @@ public class DataLists : MonoBehaviour
         {
             timeUserData.Add(data);
         }
+    }
+    
+    public static void AddToScoreList(string comment, Image smiley)
+    {
+        commentScoreData.Add(comment);
+        smileyScoreData.Add(smiley);
     }
 
     public void ResetLists()

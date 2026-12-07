@@ -47,7 +47,7 @@ public class CheckPointController : MonoBehaviour
         AnkleScript.LastHitCheckpoint = CheckPoints[1];
         IsCheckpointsActive = true;
     }
-
+    
     public static void UncheckAll()
     {
         foreach (var checkpoint in CheckPoints)

@@ -42,7 +42,7 @@ public class ResetCP : MonoBehaviour
             for (int i = 0; i < checkPoints.Count; i++)
             {
                 GameObject point = checkPoints[i];
-                point.GetComponent<Renderer>().material.color = Color.grey;
+                point.GetComponent<Renderer>().material.color = Color.black;
             }
 
             checkPointsFound = true;
@@ -65,7 +65,7 @@ public class ResetCP : MonoBehaviour
 
     private void Check(Collider collider, string tag, bool pointBool)
     {
-        if (collider.CompareTag(tag) && collider.GetComponent<Renderer>().material.color == Color.grey)
+        if (collider.CompareTag(tag) && collider.GetComponent<Renderer>().material.color == Color.black)
             collider.GetComponent<Renderer>().material.color = Color.green;
         
         if (collider.CompareTag("MaxFlex") || collider.CompareTag("MaxExtend") && collider.GetComponent<Renderer>().material.color == Color.green)
@@ -74,11 +74,11 @@ public class ResetCP : MonoBehaviour
     
     private void UnCheck(Collider collider)
     {
-        checkPoint1.GetComponent<Renderer>().material.color = Color.grey;
-        checkPoint2.GetComponent<Renderer>().material.color = Color.grey;
-        checkPoint3.GetComponent<Renderer>().material.color = Color.grey;
-        checkPoint4.GetComponent<Renderer>().material.color = Color.grey;
-        checkPoint5.GetComponent<Renderer>().material.color = Color.grey;
+        checkPoint1.GetComponent<Renderer>().material.color = Color.black;
+        checkPoint2.GetComponent<Renderer>().material.color = Color.black;
+        checkPoint3.GetComponent<Renderer>().material.color = Color.black;
+        checkPoint4.GetComponent<Renderer>().material.color = Color.black;
+        checkPoint5.GetComponent<Renderer>().material.color = Color.black;
 
         MaxFlexFound = false;
         StartLocFound = false; 
