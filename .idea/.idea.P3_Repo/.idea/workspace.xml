@@ -8,15 +8,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f5327cc5-2708-494d-b8a8-570264cf0526" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Material/Textures/RenderTexture.renderTexture" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Material/Textures/RenderTexture.renderTexture" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Active_Exercise.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Active_Exercise.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/AfterSession.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/AfterSession.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CheckPointController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CheckPointController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/FBReplayController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FBReplayController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/SceenManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SceenManager.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/StartUp.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/StartUp.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -31,6 +25,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/284853c35cf648f8aee5ded09d466e2cd000/e7/22290e5a/CanvasRenderer.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/50cef547136cdc141995d1711546dca37446f6f270f77467af10dfd676dbd3d0/System.Diagnostics.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/DataLists.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/DistNTime.cs" root0="FORCE_HIGHLIGHTING" />

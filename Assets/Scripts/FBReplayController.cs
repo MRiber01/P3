@@ -21,9 +21,12 @@ public class FBReplayController : MonoBehaviour
     {
         if (SceneManager.GetActiveScene().name == "Active_Exercise" && camera == null)
             camera = GameObject.FindGameObjectWithTag("RecorderCam").GetComponent<Camera>();
-        else if (SceneManager.GetActiveScene().name == "AfterSession" && imgRenderer == null && isPlaying == false)
+        else if (SceneManager.GetActiveScene().name == "AfterSession" && isPlaying == false)
         {
-            imgRenderer = GameObject.FindGameObjectWithTag("QuadRenderer").GetComponent<CanvasRenderer>();
+            if (imgRenderer == null)
+            {
+                imgRenderer = GameObject.FindGameObjectWithTag("QuadRenderer").GetComponent<CanvasRenderer>();
+            }
             startPlayback();
         }
     }

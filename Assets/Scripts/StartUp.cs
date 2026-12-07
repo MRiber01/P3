@@ -57,6 +57,7 @@ public class StartUp : MonoBehaviour
 
     private IEnumerator NextScene()
     {
+        FBReplayController.stopRecording();
         yield return new WaitUntil(() => Server.ClientConnected == false);
         SceneManager.LoadScene("AfterSession");
         yield return new WaitUntil(() => SceneManager.GetActiveScene().name == "AfterSession");
