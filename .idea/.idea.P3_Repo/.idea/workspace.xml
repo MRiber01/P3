@@ -9,12 +9,11 @@
   <component name="ChangeListManager">
     <list default="true" id="f5327cc5-2708-494d-b8a8-570264cf0526" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.P3_Repo/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefabs/CheckPoint.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/CheckPoint.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CheckPointController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CheckPointController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CheckPointScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CheckPointScript.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AnkleScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AnkleScript.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/DataLists.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/DataLists.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ResetCP.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ResetCP.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/WebcamDisplay.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/WebcamDisplay.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/FeedbackController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FeedbackController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Scoring.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Scoring.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/SessionFeedback.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SessionFeedback.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

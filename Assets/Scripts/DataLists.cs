@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
+using Image = UnityEngine.UIElements.Image;
 
 public class DataLists : MonoBehaviour
 {   
@@ -13,7 +14,7 @@ public class DataLists : MonoBehaviour
     public static List<float> hipReferenceData;
     public static List<float> timeReferenceData;
     
-    public static List<Image> smileyScoreData;
+    public static List<RawImage> smileyScoreData;
     public static List<string> commentScoreData;
     
     private void Start()
@@ -26,7 +27,7 @@ public class DataLists : MonoBehaviour
         hipUserData = new List<float> ();
         timeUserData = new List<float> ();
         
-        smileyScoreData = new List<Image> ();
+        smileyScoreData = new List<RawImage> ();
         commentScoreData = new List<string> ();
     }
 
@@ -46,7 +47,7 @@ public class DataLists : MonoBehaviour
         }
     }
     
-    public static void AddToScoreList(string comment, Image smiley)
+    public static void AddToScoreList(string comment, RawImage smiley)
     {
         commentScoreData.Add(comment);
         smileyScoreData.Add(smiley);

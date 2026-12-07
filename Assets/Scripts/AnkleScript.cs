@@ -1,6 +1,9 @@
 using System;
 using System.Linq;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using Image = UnityEngine.UIElements.Image;
 
 public class AnkleScript : MonoBehaviour
 {
@@ -8,7 +11,10 @@ public class AnkleScript : MonoBehaviour
     public static bool IsIncreasing = true;
 
     private float timeSinceLastCheckpoint;
-    
+
+    [SerializeField] private TMP_Text commentScore;
+    [SerializeField] private RawImage smileyScore;
+   
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -68,6 +74,8 @@ public class AnkleScript : MonoBehaviour
         DataLists.AddToList(CalculateAngles.FindAngle("knee"), "knee");
         DataLists.AddToList(timeSinceLastCheckpoint, "time");
         Scoring.CalculateScore();
+        
+        DataLists.AddToScoreList(commentScore.text, smileyScore);
         
         Debug.Log("Knee: "+DataLists.kneeUserData.Last());
         Debug.Log("Hip: "+DataLists.hipUserData.Last());
