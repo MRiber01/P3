@@ -61,7 +61,7 @@ public class AnkleScript : MonoBehaviour
             CheckPointController.UncheckAll();
         }
         
-        other.GetComponent<CheckPointScript>().Check();
+        checkPointScript.Check();
         LastHitCheckpoint = other.gameObject;
         
         DataLists.AddToList(CalculateAngles.FindAngle("hip"), "hip");

@@ -1277,7 +1277,7 @@ MonoBehaviour:
   ankle: {fileID: 1369738721}
   knee: {fileID: 1666590406}
   standardLenght: 650
-  standardCheckPointDistance: 250
+  standardCheckPointDistance: 185
   amountOfCheckPoints: 5
 --- !u!4 &546847531
 Transform:
@@ -2524,6 +2524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4281c93741501124ba65b93f3c927a29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FeedbackController
+  correctionThreshold: 0.3
   visualFeedbackImage: {fileID: 1158137928}
   feedbackText: {fileID: 445064298}
   smileys:

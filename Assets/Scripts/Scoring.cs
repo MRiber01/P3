@@ -6,9 +6,9 @@ using Unity.VisualScripting;
 
 public static class Scoring
 {
-    private static float kneeAngleWeight = 1f;
-    private static float hipAngleWeight = 1f;
-    private static float timeWeight = 1f;
+    private static float kneeAngleWeight = 1.5f;
+    private static float hipAngleWeight = 1.2f;
+    private static float timeWeight = 0.3f;
 
     private static float weightedScore;
     private static float baseScore = kneeAngleWeight + hipAngleWeight + timeWeight;
@@ -45,13 +45,16 @@ public static class Scoring
         finalScore = Mathf.Abs(100-deviatedScore);
         
         Debug.Log("Score: "+finalScore);
+        Debug.Log("KneeDeviation "+kneeDeviationScores.Last());
+        Debug.Log("HipDeviation "+hipDeviationScores.Last());
+        Debug.Log("TimeDeviation "+timeDeviationScores.Last());
         finalScores.Add(finalScore);
         
-        GameObject.FindGameObjectWithTag("FeedbackController").GetComponent<FeedbackController>().GiveFeedback(
-            finalScore, 
-            kneeDeviationScores[userDataIndex], 
-            hipDeviationScores[userDataIndex],
-            timeDeviationScores[userDataIndex]);
+        GameObject.FindGameObjectWithTag("FeedbackController").GetComponent<FeedbackController>().GiveVisualFeedback(finalScore);
+        GameObject.FindGameObjectWithTag("FeedbackController").GetComponent<FeedbackController>().GiveCorrectionFeedback(
+            kneeDeviationScores.Last(),
+            hipDeviationScores.Last(),
+            timeDeviationScores.Last());
 
     }
 

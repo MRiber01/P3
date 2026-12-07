@@ -4,11 +4,15 @@ using UnityEngine.UI;
 
 public class FeedbackController : MonoBehaviour
 {
+    [SerializeField] private float correctionThreshold = 0.2f;
+    
     [SerializeField] private RawImage visualFeedbackImage;
     [SerializeField] private TMP_Text feedbackText;
     [SerializeField] private Texture[] smileys;
 
-    public void GiveFeedback(float score, float kneeDeviation, float hipDeviation, float timeDeviation)
+    //score is the score calculated from Scoring.cs, it should be a number between 0-100, the closer to 0 the better
+    //kneeDeviation, kneeDeviation and timeDeviation is the comparison from user to ref data, it should be a number close to 1, the closer to 1 the better
+    public void GiveVisualFeedback(float score)
     {
         switch (score)
         {
@@ -28,21 +32,66 @@ public class FeedbackController : MonoBehaviour
                 visualFeedbackImage.texture = smileys[4];
                 break;
         }
+    }
 
+    public void GiveCorrectionFeedback(float kneeDeviation, float hipDeviation, float timeDeviation)
+    {
+        
         switch (FindLargestDeviation(kneeDeviation, hipDeviation, timeDeviation))
         {
             case "knee":
-                feedbackText.text = "knæ";
+                if (kneeDeviation > 1+ correctionThreshold || kneeDeviation < 1-correctionThreshold)
+                {
+                    if (kneeDeviation > 1)
+                    {
+                        feedbackText.text = "Knee too low!";
+                    }
+                    else
+                    {
+                        feedbackText.text = "Knee too high!";
+                    }
+                }
+                else
+                {
+                    feedbackText.text = "";
+                }
                 break;
             case "hip":
-                feedbackText.text = "hip";
+                if (hipDeviation > correctionThreshold)
+                {
+                    if (hipDeviation > 1)
+                    {
+                        feedbackText.text = "Lean more forward!";
+                    }
+                    else
+                    {
+                        feedbackText.text = "Lean more back!";
+                    }
+                }
+                else
+                {
+                    feedbackText.text = "";
+                }
                 break;
             case "time":
-                feedbackText.text = "time"; 
+                if (timeDeviation > correctionThreshold)
+                {
+                    if (timeDeviation/2 > 1)
+                    {
+                        feedbackText.text = "Too slow!";
+                    }
+                    else
+                    {
+                        feedbackText.text = "Too fast!"; 
+                    }
+                }
+                else
+                {
+                    feedbackText.text = "";
+                }
                 break;
         }
-        
-    }
+    } 
 
     private string FindLargestDeviation(float knee, float hip, float time)
     {
