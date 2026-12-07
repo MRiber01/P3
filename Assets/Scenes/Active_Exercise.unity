@@ -2265,8 +2265,6 @@ GameObject:
   - component: {fileID: 1369738722}
   - component: {fileID: 1369738726}
   - component: {fileID: 1369738725}
-  - component: {fileID: 1369738727}
-  - component: {fileID: 1369738728}
   - component: {fileID: 1369738729}
   m_Layer: 0
   m_Name: Ankle
@@ -2395,30 +2393,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &1369738727
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1369738721}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 881969f5e7fbe4030a3e48d5c1ad8e34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResetCP
---- !u!114 &1369738728
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1369738721}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9e1b78af680134fe59790921f7825847, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DistNTime
 --- !u!114 &1369738729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2550,8 +2524,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4281c93741501124ba65b93f3c927a29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FeedbackController
-  feedbackText: {fileID: 0}
-  smileys: []
+  visualFeedbackImage: {fileID: 1158137928}
+  feedbackText: {fileID: 445064298}
+  smileys:
+  - {fileID: 2800000, guid: 135d88228ff6e90438086896ad91d64b, type: 3}
+  - {fileID: 2800000, guid: 7ba3f058ba6cbab45adaa66e25a6e04a, type: 3}
+  - {fileID: 2800000, guid: 1a13118f872c9774482df993b6fc5919, type: 3}
+  - {fileID: 2800000, guid: c71b2fb26d14bbe4fb20a6ff17e6febb, type: 3}
+  - {fileID: 2800000, guid: e7190aa68be0ec24ab82a8f7deed6d1c, type: 3}
 --- !u!4 &1547868186
 Transform:
   m_ObjectHideFlags: 0

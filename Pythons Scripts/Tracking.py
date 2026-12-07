@@ -23,9 +23,9 @@ def update_tracker(img, tracker, body_part):
     img = cv2.rectangle(img, (x, y),
                         (x + w, y + h),
                         (0, 0, 0), 2)
-    cv2.putText(img, body_part, (x, y),
-                cv2.FONT_HERSHEY_SIMPLEX, 1.0,
-                (0, 0, 0))
+    #cv2.putText(img, body_part, (x, y),
+    #            cv2.FONT_HERSHEY_SIMPLEX, 1.0,
+    #            (0, 0, 0))
     point = (x + (w / 2), y + (h / 2))
 
     return img, tracker, point
