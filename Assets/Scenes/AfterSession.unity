@@ -1591,7 +1591,6 @@ MonoBehaviour:
   - {fileID: 2800000, guid: e7190aa68be0ec24ab82a8f7deed6d1c, type: 3}
   smileyPlaceholder: {fileID: 165127600}
   possibleComments:
-  - 
   - Knee too low!
   - Knee too high!
   - Lean more forward!

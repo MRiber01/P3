@@ -12,7 +12,7 @@ public class SessionFeedback : MonoBehaviour
     private Sprite smiley;
     public Image smileyPlaceholder;
     
-    // 7 comments available
+    // 6 comments available
     [SerializeField] private List<string> possibleComments;
     private List<int> commentCount;
     string mostShownComment;
@@ -22,7 +22,9 @@ public class SessionFeedback : MonoBehaviour
     void Start()
     {
         smileysCount = new List<int>{0,0,0,0,0};
+        commentCount = new List<int>{0,0,0,0,0,0};
         smileyRating();
+        commentRating();
     }
 
     private void smileyRating()
@@ -92,22 +94,22 @@ public class SessionFeedback : MonoBehaviour
         {
             for (int j = 0; j < DataLists.commentScoreData.Count; j++)
             {
-                if (possibleComments[i] == DataLists.commentScoreData[j].text)
+                if (possibleComments[i] == DataLists.commentScoreData[j])
                     commentCount[i]++;
             }
         }
         
-        for (int i = 0; i < smileysCount.Count; i++)
+        for (int i = 0; i < commentCount.Count; i++)
         {
-            print("smiley count: " + smileysCount[i]);
+            print(possibleComments[i] + " amount: " + commentCount[i]);
             
-            if (smileysCount[i] > amountShown)
+            if (commentCount[i] > amountShown)
             {
-                amountShown = smileysCount[i];
-                mostShownSmiley = possibleSmiley[i].name;
+                amountShown = commentCount[i];
+                mostShownComment = possibleComments[i];
             }
         }
-        
-        
+         
+        commentPlaceholder.text = mostShownComment;
     }
 }

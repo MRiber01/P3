@@ -16,7 +16,7 @@ public class DataLists : MonoBehaviour
     public static List<float> timeReferenceData;
     
     public static List<string> smileyScoreData;
-    public static List<TMP_Text> commentScoreData;
+    public static List<string> commentScoreData;
     
     private void Start()
     {
@@ -29,7 +29,7 @@ public class DataLists : MonoBehaviour
         timeUserData = new List<float> ();
         
         smileyScoreData = new List<string> ();
-        commentScoreData = new List<TMP_Text> ();
+        commentScoreData = new List<string> ();
     }
 
     public static void AddToList(float data, string thing)
@@ -48,7 +48,7 @@ public class DataLists : MonoBehaviour
         }
     }
     
-    public static void AddToScoreList(TMP_Text comment, string smiley)
+    public static void AddToScoreList(string comment, string smiley)
     {
         commentScoreData.Add(comment);
         smileyScoreData.Add(smiley);

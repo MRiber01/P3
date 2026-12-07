@@ -75,7 +75,7 @@ public class AnkleScript : MonoBehaviour
         DataLists.AddToList(timeSinceLastCheckpoint, "time");
         Scoring.CalculateScore();
         
-        DataLists.AddToScoreList(commentScore, smileyScore.texture.name);
+        DataLists.AddToScoreList(commentScore.text, smileyScore.texture.name);
         
         Debug.Log("Knee: "+DataLists.kneeUserData.Last());
         Debug.Log("Hip: "+DataLists.hipUserData.Last());
