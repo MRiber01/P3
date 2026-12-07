@@ -20,6 +20,9 @@ public class StartUp : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.R))
+            FBReplayController.stopRecording();
+        
         if (Input.GetKeyDown(KeyCode.Space))
         {
             nextSceneMessage = "New scene";

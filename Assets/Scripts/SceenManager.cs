@@ -18,7 +18,7 @@ public class Exit_System : MonoBehaviour
     // Changes the scene to the specified scene name
     public void changeScene(string sceneName)
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+        UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName); 
     }
     
     // Update is called once per frame

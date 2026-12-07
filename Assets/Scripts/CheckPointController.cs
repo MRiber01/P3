@@ -70,6 +70,7 @@ public class CheckPointController : MonoBehaviour
         if (Input.GetMouseButtonUp(1))
         {
             CreateCheckPoints();
+            FBReplayController.startRecording();
         }
     }
 }

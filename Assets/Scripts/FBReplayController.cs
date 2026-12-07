@@ -2,34 +2,48 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class FBReplayController : MonoBehaviour
 {
-    public Camera camera;
-    private float delayBetweenFrames = 0.01f;
-    private List<Texture2D> frames = new List<Texture2D>();
+    private Camera camera;
+    private float delayBetweenFrames = 0.01f; 
+    public static List<Texture2D> frames = new List<Texture2D>();
 
-    private bool isRecording = false;
+    private static bool isRecording = false;
     bool isPlaying = false;
     
-    public Renderer quadRenderer;
+    private CanvasRenderer imgRenderer;
     private RawImage quadImage;
+
+    private void Update()
+    {
+        if (SceneManager.GetActiveScene().name == "Active_Exercise" && camera == null)
+            camera = GameObject.FindGameObjectWithTag("RecorderCam").GetComponent<Camera>();
+        else if (SceneManager.GetActiveScene().name == "AfterSession" && imgRenderer == null && isPlaying == false)
+        {
+            imgRenderer = GameObject.FindGameObjectWithTag("QuadRenderer").GetComponent<CanvasRenderer>();
+            startPlayback();
+        }
+    }
 
     private void LateUpdate()
     {
         recordFrame();
     }
 
-    void startRecording()
+    public static void startRecording()
     {
         frames.Clear();
         isRecording = true;
+        print("Recording started");
     }
     
-    void stopRecording()
+    public static void stopRecording()
     {
         isRecording = false;
+        print("Recording stopped");
     }
 
     void recordFrame()
@@ -56,10 +70,10 @@ public class FBReplayController : MonoBehaviour
 
     void displayFrame(Texture2D frame)
     {
-        quadRenderer.material.mainTexture = frame;
+        imgRenderer.SetTexture(frame);
     }
 
-    void startPlayback()
+    public void startPlayback()
     {
         if (!isPlaying && frames.Count > 0)
             StartCoroutine(playBack());
