@@ -9,7 +9,7 @@ public class FBReplayController : MonoBehaviour
 {
     private Camera camera;
     private float delayBetweenFrames = 0.01f; 
-    public static List<Texture2D> frames = new List<Texture2D>();
+    public static List<Texture2D> frames = new List<Texture2D>(); 
 
     private static bool isRecording = false;
     bool isPlaying = false;

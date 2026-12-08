@@ -8,9 +8,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f5327cc5-2708-494d-b8a8-570264cf0526" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/AfterSession.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/AfterSession.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/FBReplayController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FBReplayController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/StartUp.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/StartUp.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
