@@ -13,7 +13,7 @@ public class Server
     private bool isStopping = false;
     
     public static List<float> listOfXY;
-    public static bool ClientConnected = false;
+    public static bool ClientConnected = false; 
         
     public void Start(int port)
     { 

@@ -7,7 +7,7 @@ using UnityEngine;
 public class ResetCP : MonoBehaviour
 {
     public static List<GameObject> checkPoints = new List<GameObject>();
-    public static bool checkPointsFound = false;
+    public static bool checkPointsFound = false; 
     
     private GameObject checkPoint1;
     private GameObject checkPoint2;
@@ -42,7 +42,7 @@ public class ResetCP : MonoBehaviour
             for (int i = 0; i < checkPoints.Count; i++)
             {
                 GameObject point = checkPoints[i];
-                point.GetComponent<Renderer>().material.color = Color.black;
+                point.GetComponent<Renderer>().material.color = Color.orangeRed;
             }
 
             checkPointsFound = true;
@@ -65,7 +65,7 @@ public class ResetCP : MonoBehaviour
 
     private void Check(Collider collider, string tag, bool pointBool)
     {
-        if (collider.CompareTag(tag) && collider.GetComponent<Renderer>().material.color == Color.black)
+        if (collider.CompareTag(tag) && collider.GetComponent<Renderer>().material.color == Color.orangeRed)
             collider.GetComponent<Renderer>().material.color = Color.green;
         
         if (collider.CompareTag("MaxFlex") || collider.CompareTag("MaxExtend") && collider.GetComponent<Renderer>().material.color == Color.green)
@@ -74,11 +74,11 @@ public class ResetCP : MonoBehaviour
     
     private void UnCheck(Collider collider)
     {
-        checkPoint1.GetComponent<Renderer>().material.color = Color.black;
-        checkPoint2.GetComponent<Renderer>().material.color = Color.black;
-        checkPoint3.GetComponent<Renderer>().material.color = Color.black;
-        checkPoint4.GetComponent<Renderer>().material.color = Color.black;
-        checkPoint5.GetComponent<Renderer>().material.color = Color.black;
+        checkPoint1.GetComponent<Renderer>().material.color = Color.orangeRed;
+        checkPoint2.GetComponent<Renderer>().material.color = Color.orangeRed;
+        checkPoint3.GetComponent<Renderer>().material.color = Color.orangeRed;
+        checkPoint4.GetComponent<Renderer>().material.color = Color.orangeRed;
+        checkPoint5.GetComponent<Renderer>().material.color = Color.orangeRed;
 
         MaxFlexFound = false;
         StartLocFound = false; 

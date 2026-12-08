@@ -14,6 +14,6 @@ public class CheckPointScript : MonoBehaviour
     public void Uncheck()
     {
         GetComponent<CheckPointScript>().CP_Checked = false;
-        GetComponent<Renderer>().material.color = Color.black;
+        GetComponent<Renderer>().material.color = Color.orangeRed;
     }
 }

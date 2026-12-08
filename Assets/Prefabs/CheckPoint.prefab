@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6c74dcba8fa7e456f8f83a83775baad1, type: 2}
+  - {fileID: 2100000, guid: e52306bd9150e432db45f691458a70e6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
