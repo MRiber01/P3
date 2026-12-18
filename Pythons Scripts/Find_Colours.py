@@ -70,12 +70,12 @@ def threshold_picture(img, mask, body_part):
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY)[1]
 
-    #cv2.imshow('thresholded,'+ body_part, thresholded)
-    #cv2.imshow('Eroded', eroded)
-    #cv2.imshow('bgr', bgr)
-    #cv2.imshow("Dilated", dilated)
-    #cv2.imshow("Binary", binary)
-    #cv2.waitKey(0)
+    cv2.imshow('thresholded,'+ body_part, thresholded)
+    cv2.imshow('Eroded', eroded)
+    cv2.imshow('bgr', bgr)
+    cv2.imshow("Dilated", dilated)
+    cv2.imshow("Binary", binary)
+    cv2.waitKey(0)
 
     return binary
 

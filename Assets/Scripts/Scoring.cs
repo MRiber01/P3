@@ -55,7 +55,6 @@ public static class Scoring
             kneeDeviationScores.Last(),
             hipDeviationScores.Last(),
             timeDeviationScores.Last());
-
     }
 
     private static int FindRefDataIndex()

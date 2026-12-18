@@ -20,7 +20,6 @@ public class SplitIntoKoordinates
         for (int i = 0; i < locationList.Length; i++)
         {
             string koordinateString = locationList[i];
-            //Debug.Log(koordinateString);
             if (koordinateString != "None")
             {
                 float koordinateFloat = float.Parse(koordinateString);
@@ -35,35 +34,4 @@ public class SplitIntoKoordinates
         
         return pointsXY;
     }
-
-    /*void AddNReplaceKoorInList (List<float> pointsXY, string koordinateString, int index)
-    {
-        if (pointsXY.Count < 8)
-                    {
-                        if (koordinateString != "None")
-                        {
-                            float koordinateFloat = float.Parse(koordinateString);
-                            pointsXY.Add(koordinateFloat);
-                        }
-                        else
-                        {
-                            pointsXY.Add(0);
-                            pointsXY.Add(0);
-                        }
-                    }
-                    else if (pointsXY.Count > 8)
-                    {
-                        if (koordinateString != "None")
-                        {
-                            float koordinateFloat = float.Parse(koordinateString);
-                            pointsXY[i] = koordinateFloat;
-                        }
-                        else
-                        {
-                            pointsXY[i] = 0;
-                            i++;
-                            pointsXY[i] = 0;
-                        }
-                    }
-    }*/
 }

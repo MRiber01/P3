@@ -8,7 +8,7 @@ from BodyParts import BodyPart
 
 def start():
     vid = cv2.VideoCapture(0)
-    client = Client.start_client()
+    #client = Client.start_client()
     location_points = [None, None, None, None]
     trackers = [None, None, None, None]
     body_parts = [BodyPart.Ankle, BodyPart.Knee, BodyPart.Hip, BodyPart.Shoulder]
@@ -29,21 +29,21 @@ def start():
                 frame, trackers[body_part.value], location_points[body_part.value] = (
                     Tracking.update_tracker(frame, trackers[body_part.value], body_part.name))
 
-        print("Ankle Location: ", str(location_points[BodyPart.Ankle.value]) +
-              " Hip Location: ", str(location_points[BodyPart.Hip.value]) +
-              " Knee Location: ", str(location_points[BodyPart.Knee.value]) +
-              " Shoulder Location", str(location_points[BodyPart.Shoulder.value]))
+        #print("Ankle Location: ", str(location_points[BodyPart.Ankle.value]) +
+        #      " Hip Location: ", str(location_points[BodyPart.Hip.value]) +
+        #      " Knee Location: ", str(location_points[BodyPart.Knee.value]) +
+        #      " Shoulder Location", str(location_points[BodyPart.Shoulder.value]))
 
-        knee_angle, hip_angle = find_angles(location_points)
-        print("Knee Angle: ", knee_angle)
-        print("Hip Angle: ", hip_angle)
+        #knee_angle, hip_angle = find_angles(location_points)
+        #print("Knee Angle: ", knee_angle)
+        #print("Hip Angle: ", hip_angle)
 
-        Client.send_data(client, location_points)
+        #Client.send_data(client, location_points)
 
         cv2.imshow("frame", frame)
-
-        if cv2.waitKey(1) & 0xFF == ord('q') or Client.send_data(client, location_points).decode() == "Echo: New scene":
-            Client.stop_client(client)
+        # or Client.send_data(client, location_points).decode() == "Echo: New scene"
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            #Client.stop_client(client)
             break
 
     vid.release()
